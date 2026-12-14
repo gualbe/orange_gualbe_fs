@@ -42,8 +42,10 @@ reutiliza (`from orangecontrib.orange_gualbe_fs.widgets.utils import ...`).
   y `captura_*.png`), regenerables con `python assets/generar_imagenes.py
   [--capturas]`. Paleta: filtro azul, wrapper violeta, embebida verde; nodos
   propios en `#FFA85C` con anillo discontinuo.
-- `tests/`: todavía no hay tests propios; `../orange-hub/scripts/probar.sh` hace al
-  menos la prueba de humo (descubrimiento e instanciación de cada widget).
+- `tests/`: `test_filtro_univariante.py` cubre el Filtro Univariante; Selección
+  Wrapper y Selección Embebida aún no tienen tests propios, solo la prueba de humo
+  de `../orange-hub/scripts/probar.sh`. `comun.py` aísla los ajustes y usa el código
+  del repo: se importa antes que nada de Orange.
 
 ## Pruebas
 
@@ -77,9 +79,4 @@ repo (README de GitHub, CLAUDE.md, CHANGELOG) no necesitan versión nueva.
 
 ## Pendientes conocidos
 
-- `r_regression` con «K mejores» o «Percentil» ordena con signo (en `housing` deja
-  fuera `LSTAT`, r = −0,74). Está documentado; falta que el usuario decida si se
-  ordena por valor absoluto.
-- La descripción corta de `pyproject.toml` dice «seleccion» sin tilde (se ve en
-  PyPI); arreglarlo exige publicar versión.
 - Falta la comprobación visual del usuario en el lienzo de Orange.
