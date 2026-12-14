@@ -2,10 +2,13 @@
 # Copyright (C) 2026 Gualberto Asencio Cortés
 # Part of orange_gualbe_fs. See the LICENSE and NOTICE files for details.
 
+import numpy as np
+from scipy.sparse import issparse
 from sklearn.feature_selection import (
     SelectKBest, SelectPercentile, SelectFpr, SelectFdr, SelectFwe,
     chi2, f_classif, f_regression, r_regression,
 )
+from sklearn.utils.sparsefuncs import min_max_axis
 
 from Orange.data import Table
 from Orange.widgets import gui
@@ -14,6 +17,24 @@ from Orange.widgets.widget import OWWidget, Input, Output, Msg
 from Orange.widgets.utils.widgetpreview import WidgetPreview
 
 from orangecontrib.orange_gualbe_fs.widgets.utils import problem_type, reduce_domain
+
+
+def abs_r_regression(X, y):
+    """Valor absoluto de la correlación de Pearson de cada columna de X con y.
+
+    Lo constante (una columna o y) y lo que no tiene un valor finito puntúa 0:
+    ahí r_regression puede devolver ±inf o solo ruido de redondeo."""
+    if issparse(X):
+        low, high = min_max_axis(X, axis=0)
+    else:
+        low, high = np.min(X, axis=0), np.max(X, axis=0)
+        # r no cambia al centrar, y sin hacerlo r_regression pierde la precisión
+        # si la columna varía poco respecto a su media (una fecha en segundos)
+        X = X - np.mean(X, axis=0)
+    r = np.abs(r_regression(X, y))
+    valid = np.isfinite(r) & (low != high) & (np.min(y) != np.max(y))
+    return np.where(valid, r, 0.0)
+
 
 # (etiqueta visible, clase de sklearn, nombre del parametro que configura)
 METHODS = [
@@ -29,7 +50,7 @@ SCORES = [
     ("Chi-cuadrado (chi2)", chi2, "classification"),
     ("ANOVA F (f_classif)", f_classif, "classification"),
     ("Regresión F (f_regression)", f_regression, "regression"),
-    ("Correlación de Pearson (r_regression)", r_regression, "regression"),
+    ("Correlación de Pearson (r_regression)", abs_r_regression, "regression"),
 ]
 
 
@@ -178,7 +199,7 @@ class OWUnivariateSelection(OWWidget):
         _, method_cls, param_name = METHODS[self.method_index]
         _, score_func, _ = SCORES[self.scoring_index]
 
-        if param_name == "alpha" and score_func is r_regression:
+        if param_name == "alpha" and score_func is abs_r_regression:
             self.Error.selection_failed(
                 "r_regression no calcula p-valores, que necesita este método: "
                 "elige K mejores o Percentil, u otra función de puntuación.")

@@ -390,7 +390,7 @@ def univariante():
     rows = [("chi2", "atributos ≥ 0", (True, False)),
             ("f_classif", "ANOVA F", (True, False)),
             ("f_regression", "Regresión F", (False, True)),
-            ("r_regression", "Pearson r", (False, True))]
+            ("r_regression", "Pearson |r|", (False, True))]
     for k, (nm, sub, ok) in enumerate(rows):
         yy = 186 + k * 56
         b.append(rect(612, yy - 26, 316, 50, "#FFFFFF", BORDER, rx=8))

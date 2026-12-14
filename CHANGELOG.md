@@ -3,6 +3,22 @@
 Cada versión se publica a la vez en GitHub (release `vX.Y.Z`) y en
 [PyPI](https://pypi.org/project/orange-gualbe-fs/).
 
+## 0.1.6 (2026-12-14)
+
+- **Filtro Univariante**: `r_regression` ordena ahora los atributos por el valor
+  absoluto de la correlación, así que una correlación negativa fuerte ya no se
+  descarta. En `housing`, con los 3 mejores, elige LSTAT, PTRATIO y RM (antes B,
+  RM y ZN).
+  - **Atención**: los flujos guardados que usen `r_regression` con *K mejores* o
+    *Percentil* pueden elegir otros atributos al abrirlos con esta versión.
+  - La ayuda (F1) explica en qué se diferencia de `f_regression`.
+- Corregido: en el **Filtro Univariante**, con `r_regression`, una columna
+  constante podía salir elegida (hasta la 0.1.5). Ahora puntúa 0.
+- Corregido: en el **Filtro Univariante**, `r_regression` perdía la precisión con
+  columnas que varían muy poco respecto a su valor, como una fecha con pocos
+  segundos de diferencia entre filas.
+- Corregida una tilde en la descripción del paquete.
+
 ## 0.1.5 (2026-11-11)
 
 - Metadatos para Zenodo (`.zenodo.json`): cada release se archiva con DOI.

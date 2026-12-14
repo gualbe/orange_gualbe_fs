@@ -89,9 +89,11 @@ entrenar ningún modelo, y se queda con los mejores.
 - `r_regression` no calcula p-valores: con `SelectFpr`, `SelectFdr` o
   `SelectFwe` el widget muestra un error y no envía salida. Úsala con *K
   mejores* o *Percentil*.
-- `r_regression` puntúa **con signo**: una correlación negativa fuerte
-  puntúa peor que una positiva débil. Si te interesa la fuerza de la
-  relación sin importar el signo, usa `f_regression`.
+- `r_regression` puntúa por el **valor absoluto** de la correlación: una
+  negativa fuerte vale tanto como una positiva igual de fuerte. Con *K
+  mejores* y *Percentil* elige los mismos atributos que `f_regression`,
+  porque F crece con |r|; la diferencia es que `f_regression` sí da
+  p-valores.
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/gualbe/orange_gualbe_fs/main/assets/captura_univariante.png" alt="Interfaz del widget Filtro Univariante con un objetivo numérico: chi2 y ANOVA F aparecen desactivados" width="280">
@@ -270,7 +272,7 @@ académico, puedes tomar los metadatos de
 (GitHub ofrece «Cite this repository» con el formato APA o BibTeX), por ejemplo:
 
 > Asencio Cortés, G. (2026). *orange_gualbe_fs: add-on de selección de atributos
-> para Orange Data Mining* (versión 0.1.5) [Software]. Zenodo.
+> para Orange Data Mining* (versión 0.1.6) [Software]. Zenodo.
 > https://doi.org/10.5281/zenodo.24144443
 
 **Componentes de terceros.** El add-on depende de Orange Data Mining (GPL-3.0 o

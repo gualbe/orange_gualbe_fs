@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "orange_gualbe_fs"
-version = "0.1.5"
-description = "Add-on de seleccion de atributos (feature selection) para Orange Data Mining"
+version = "0.1.6"
+description = "Add-on de selección de atributos (feature selection) para Orange Data Mining"
 readme = "README.md"
 requires-python = ">=3.9"
 license = "GPL-3.0-or-later"

@@ -73,10 +73,9 @@ activas las funciones compatibles con ese tipo de problema:
      - Correlación lineal (F-test) entre cada atributo y el target.
    * - **r_regression**
      - Regresión
-     - Coeficiente de correlación de Pearson. Puntúa **con signo**: una
-       correlación negativa fuerte puntúa peor que una positiva débil.
-       Si te interesa la fuerza de la relación sin importar el signo, usa
-       **f_regression**.
+     - Coeficiente de correlación de Pearson, en **valor absoluto**: una
+       correlación negativa fuerte puntúa tanto como una positiva igual de
+       fuerte. Los atributos constantes puntúan 0.
 
 3. Resultado
 ------------
@@ -97,3 +96,7 @@ Notas importantes
   **SelectFdr** y **SelectFwe**: con esa combinación el widget muestra un
   error y no envía salida. Úsala con **SelectKBest** o
   **SelectPercentile**, o elige otra función de puntuación.
+- Con **SelectKBest** y **SelectPercentile**, **r_regression** elige los
+  mismos atributos que **f_regression**, porque F crece con el valor
+  absoluto de la correlación. La diferencia es que **f_regression** sí da
+  p-valores y vale también para los otros tres métodos.
