@@ -154,17 +154,45 @@ class TestFiltroUnivariante(WidgetTest):
     def test_objetivo_constante(self):
         X, _ = sintetica(0)
         for constante in CONSTANTES:
-            datos = tabla(X, np.full(len(X), constante))
+            y = np.full(len(X), constante)
+            y[3] = np.nan
+            datos = tabla(X, y)
             for formato in (None,) + DISPERSAS:
                 entrada = dispersa(datos, formato) if formato else datos
-                with self.subTest(constante=constante, formato=formato):
-                    # Ninguno destaca: los mismos que con todas las
-                    # puntuaciones a 0
-                    empate = SelectKBest(lambda X, y: np.zeros(X.shape[1]), k=3)
-                    esperados = [f"x{i}" for i in
-                                 empate.fit(X, datos.Y).get_support(True)]
-                    self.assertEqual(self.elige(entrada, K, R_REGRESSION, 3),
-                                     esperados)
+                for metodo in (K, PERCENTIL, FPR):
+                    for puntuacion in (F_REGRESSION, R_REGRESSION):
+                        with self.subTest(constante=constante, formato=formato,
+                                          metodo=metodo, puntuacion=puntuacion):
+                            self.crea(method_index=metodo,
+                                      scoring_index=puntuacion, k=3)
+                            self.assertIsNone(self.salida(entrada))
+                            self.assertTrue(
+                                self.widget.Error.constant_target.is_shown())
+        # Y con una sola clase
+        iris = Table("iris")[:50]
+        for puntuacion in (CHI2, F_CLASSIF):
+            with self.subTest(puntuacion=puntuacion):
+                self.crea(scoring_index=puntuacion, k=2)
+                self.assertIsNone(self.salida(iris))
+                self.assertTrue(self.widget.Error.constant_target.is_shown())
+                self.assertIsNotNone(self.salida(Table("iris")))
+                self.assertFalse(self.widget.Error.active)
+
+    def test_una_tabla_estrecha_no_cambia_el_ajuste(self):
+        self.crea(method_index=K, scoring_index=F_REGRESSION, k=5)
+        X, y = sintetica(0)
+        self.salida(tabla(X[:, :3], y))
+        self.assertIn("Número de atributos: se usan 3, no los 5 pedidos",
+                      self.widget.info_label.text())
+        datos = tabla(X, y)
+        nombres = self.elige(datos, K, F_REGRESSION, 5)
+        self.crea(method_index=K, scoring_index=F_REGRESSION, k=5)
+        self.salida(tabla(X[:, :3], y))
+        self.assertEqual(self.widget.k, 5)
+        salida = self.salida(datos)
+        self.assertEqual([a.name for a in salida.domain.attributes], nombres)
+        self.assertEqual(len(nombres), 5)
+        self.assertNotIn("pedidos", self.widget.info_label.text())
 
     def test_columna_con_gran_desplazamiento(self):
         # Una fecha en segundos que varía poco: sin centrarla, r_regression

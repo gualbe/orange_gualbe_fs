@@ -87,6 +87,11 @@ Notas importantes
 ------------------
 
 - Los datos de entrada deben tener una variable objetivo (target) definida.
+- Si la tabla tiene menos atributos de los que pides, se usan los que hay y
+  el texto de *Resultado* lo dice. Lo que pediste se guarda tal cual: con
+  una tabla más ancha se vuelve a usar.
+- Si la variable objetivo no tiene al menos dos valores distintos, el widget
+  da un error y no envía nada: no hay nada que aprender.
 - Si usas **chi2** y tienes valores negativos, normaliza antes los datos
   (por ejemplo con el widget "Normalize" de Orange).
 - Si hay valores ausentes, imputa antes con el widget "Impute" de Orange:

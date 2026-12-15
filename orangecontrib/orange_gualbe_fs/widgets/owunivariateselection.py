@@ -16,7 +16,9 @@ from Orange.widgets.settings import Setting
 from Orange.widgets.widget import OWWidget, Input, Output, Msg
 from Orange.widgets.utils.widgetpreview import WidgetPreview
 
-from orangecontrib.orange_gualbe_fs.widgets.utils import problem_type, reduce_domain
+from orangecontrib.orange_gualbe_fs.widgets.utils import (
+    problem_type, reduce_domain, constant_target, clipped_note,
+)
 
 
 def abs_r_regression(X, y):
@@ -81,6 +83,9 @@ class OWUnivariateSelection(OWWidget):
     class Error(OWWidget.Error):
         no_class = Msg("Los datos no tienen una variable objetivo (target).")
         selection_failed = Msg("No se pudo aplicar la selección: {}")
+        constant_target = Msg(
+            "La variable objetivo no tiene al menos dos valores distintos: "
+            "no hay nada que aprender.")
 
     class Warning(OWWidget.Warning):
         no_features_selected = Msg(
@@ -120,6 +125,7 @@ class OWUnivariateSelection(OWWidget):
 
         info_box = gui.vBox(self.controlArea, "Resultado")
         self.info_label = gui.widgetLabel(info_box, "Ningún dato procesado todavía.")
+        self.info_label.setWordWrap(True)
 
         gui.auto_apply(self.buttonsArea, self)
 
@@ -161,12 +167,6 @@ class OWUnivariateSelection(OWWidget):
             self.problem_type_label.setText(
                 "Target numérico detectado: regresión.")
 
-        if self.data is not None:
-            n_attrs = max(1, len(self.data.domain.attributes))
-            self.controls.k.setMaximum(n_attrs)
-            if self.k > n_attrs:
-                self.k = n_attrs
-
         compatible = [i for i, (_, _, score_ptype) in enumerate(SCORES)
                       if score_ptype == ptype]
         for i, button in enumerate(self.scoring_group.buttons):
@@ -188,10 +188,17 @@ class OWUnivariateSelection(OWWidget):
     @gui.deferred
     def commit(self):
         self.Error.selection_failed.clear()
+        self.Error.constant_target.clear()
         self.Warning.no_features_selected.clear()
 
         ptype = problem_type(self.data)
         if self.data is None or ptype is None:
+            self.info_label.setText("Ningún dato procesado todavía.")
+            self.Outputs.data.send(None)
+            return
+
+        if constant_target(self.data):
+            self.Error.constant_target()
             self.info_label.setText("Ningún dato procesado todavía.")
             self.Outputs.data.send(None)
             return
@@ -207,9 +214,12 @@ class OWUnivariateSelection(OWWidget):
             self.Outputs.data.send(None)
             return
 
+        # k se guarda tal cual: solo se recorta aquí, para calcular
         kwargs = {}
+        note = ""
         if param_name == "k":
             kwargs["k"] = min(self.k, len(self.data.domain.attributes))
+            note = clipped_note("Número de atributos", self.k, kwargs["k"])
         elif param_name == "percentile":
             kwargs["percentile"] = self.percentile
         elif param_name == "alpha":
@@ -233,7 +243,7 @@ class OWUnivariateSelection(OWWidget):
 
         self.info_label.setText(
             f"{len(selected)} de {len(self.data.domain.attributes)} "
-            f"atributos seleccionados.")
+            f"atributos seleccionados." + (f"\n{note}" if note else ""))
         self.Outputs.data.send(reduced)
 
     def send_report(self):

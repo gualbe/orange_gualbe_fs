@@ -3,6 +3,39 @@
 Cada versión se publica a la vez en GitHub (release `vX.Y.Z`) y en
 [PyPI](https://pypi.org/project/orange-gualbe-fs/).
 
+## 0.1.7 (2026-12-15)
+
+- Corregido: la **Selección Embebida** cambiaba de modelo sin avisar al pasar
+  de una tabla de clasificación a una de regresión, o al revés. Por ejemplo, con
+  «Bosque Aleatorio» elegido con iris, al llegar housing calculaba con SGD; y
+  «AdaBoost» de regresión pasaba a «Regresión Lineal» tras recibir una tabla de
+  clasificación. Ahora el modelo se recuerda por separado para cada tipo, y el
+  que existe en los dos se conserva al cambiar.
+  - **Qué repetir**: los flujos con este widget que hayan recibido tablas de
+    los dos tipos. Se reconoce porque el modelo que muestra el desplegable no
+    es el que elegiste.
+  - Los flujos guardados con versiones anteriores se abren con el mismo modelo
+    con el que calculaban.
+- Corregido: los tres widgets cambiaban lo que pediste al recibir una tabla con
+  menos atributos: *k* en el **Filtro Univariante**, el número y el mínimo de
+  atributos en la **Selección Wrapper** y el máximo en la **Selección
+  Embebida**. Con la siguiente tabla, más ancha, seguían con el valor
+  recortado. Ahora lo que pides no cambia; con una tabla más estrecha se usan
+  los atributos que hay y el texto de resultado lo dice.
+  - **Qué repetir**: cualquiera de los tres widgets que haya recibido una
+    tabla con menos atributos que el número pedido. Se reconoce porque ese
+    número aparece más bajo de lo que pusiste.
+- Corregido: con una variable objetivo constante (un solo valor, o una sola
+  clase), los tres widgets elegían atributos sin sentido y sin avisar. Ahora dan
+  un error y no envían nada.
+- **Selección Wrapper**:
+  - Con RFE o SFS, si se piden tantos atributos como tiene la tabla o más, se
+    conservan todos y el texto de resultado lo dice. Antes se quedaba con uno
+    menos.
+  - Con menos de 2 atributos da un error claro en español.
+  - La métrica también se recuerda por separado para clasificación y para
+    regresión.
+
 ## 0.1.6 (2026-12-14)
 
 - **Filtro Univariante**: `r_regression` ordena ahora los atributos por el valor

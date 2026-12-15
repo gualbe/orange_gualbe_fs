@@ -641,18 +641,16 @@ def capturas():
     grab(w, "captura_univariante.png")
 
     w2 = OWWrapperSelection()
-    w2.set_data(heart)
     w2.method_index, w2.n_features, w2.cv = SFS_METHOD, 5, 5
-    w2.direction_index, w2.scoring_index = 0, 1
-    w2.scoring_combo.setCurrentIndex(1)
+    w2.direction_index, w2.classification_scoring = 0, "accuracy"
     w2._update_param_visibility()
+    w2.set_data(heart)
     w2.commit.now()
     grab(w2, "captura_wrapper.png")
 
     w3 = OWEmbeddedSelection()
+    w3.regression_estimator = "random_forest"
     w3.set_data(housing)
-    w3.estimator_index = 6                      # Bosque Aleatorio
-    w3.estimator_combo.setCurrentIndex(6)
     w3.threshold_mode = MEDIAN
     w3._update_threshold_visibility()
     w3.limit_max_features, w3.max_features = True, 5

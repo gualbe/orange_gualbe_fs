@@ -127,6 +127,13 @@ combinaciones de atributos.
   sobre todo RFECV y SFS hacia atrás. Por eso este widget **no aplica los
   cambios solo**: pulsa **Apply** tras ajustar los parámetros. Los datos
   nuevos sí se procesan al llegar.
+- Con RFE o SFS, si pides tantos atributos como tiene la tabla o más, se
+  conservan todos, y el texto de resultado lo dice.
+- Necesita al menos 2 atributos para elegir entre ellos.
+- El modelo base y la métrica se recuerdan por separado para clasificación
+  y para regresión: al cambiar de tabla, cada tipo vuelve a lo que elegiste
+  con él. Bosque Aleatorio y la métrica automática, que existen en los dos,
+  se conservan al cambiar de tipo.
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/gualbe/orange_gualbe_fs/main/assets/captura_wrapper.png" alt="Interfaz del widget Selección Wrapper con selección secuencial hacia adelante, regresión logística y validación cruzada de 5 pliegues" width="340">
@@ -155,6 +162,10 @@ que él mismo asigna a cada atributo (`SelectFromModel`).
   ajusta un modelo.
 - Con un umbral muy alto puede no quedar ningún atributo: el widget avisa
   en lugar de fallar.
+- El modelo base se recuerda por separado para clasificación y para
+  regresión: al cambiar de tabla, cada tipo vuelve al que elegiste con él.
+  Los que existen en los dos (SGD, Árbol de Decisión, Bosque Aleatorio,
+  Extra Trees, Gradient Boosting y AdaBoost) se conservan al cambiar de tipo.
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/gualbe/orange_gualbe_fs/main/assets/captura_embebida.png" alt="Interfaz del widget Selección Embebida con Bosque Aleatorio, umbral por mediana y un límite de 5 atributos" width="310">
@@ -162,7 +173,13 @@ que él mismo asigna a cada atributo (`SelectFromModel`).
 
 ## Requisitos de los datos de entrada
 
-- La tabla debe tener una variable objetivo (target) definida.
+- La tabla debe tener una variable objetivo (target) definida, con al menos
+  dos valores distintos: si es constante no hay nada que aprender, y los
+  tres widgets dan un error en lugar de elegir atributos al azar.
+- Si la tabla tiene menos atributos de los que pides (*k*, número de
+  atributos, mínimo o máximo), se usan los que hay y el texto de resultado
+  lo dice. Lo que pediste no cambia: con la siguiente tabla, más ancha, se
+  vuelve a usar.
 - Si vas a usar `chi2`, todos los atributos deben ser no negativos (aplica
   antes una normalización si es necesario).
 - Si los datos tienen valores ausentes, imputa antes con el widget
@@ -272,7 +289,7 @@ académico, puedes tomar los metadatos de
 (GitHub ofrece «Cite this repository» con el formato APA o BibTeX), por ejemplo:
 
 > Asencio Cortés, G. (2026). *orange_gualbe_fs: add-on de selección de atributos
-> para Orange Data Mining* (versión 0.1.6) [Software]. Zenodo.
+> para Orange Data Mining* (versión 0.1.7) [Software]. Zenodo.
 > https://doi.org/10.5281/zenodo.24144443
 
 **Componentes de terceros.** El add-on depende de Orange Data Mining (GPL-3.0 o

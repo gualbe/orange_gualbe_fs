@@ -69,6 +69,19 @@ ESTIMADORES = {
     ],
 }
 UMBRALES = {MEDIA: "mean", MEDIANA: "median"}
+# Claves que se guardan en el flujo, en el orden de las listas
+CLAVES = {
+    CLAS: ["logistic", "linear_svc", "sgd", "decision_tree", "random_forest",
+           "extra_trees", "gradient_boosting", "adaboost"],
+    REG: ["linear", "ridge", "lasso", "elastic_net", "sgd", "decision_tree",
+          "random_forest", "extra_trees", "gradient_boosting", "adaboost"],
+}
+AJUSTE = {CLAS: "classification_estimator", REG: "regression_estimator"}
+
+
+def modelo(tipo, indice):
+    """Ajuste que elige el modelo de esa posición para ese tipo de tabla."""
+    return {AJUSTE[tipo]: CLAVES[tipo][indice]}
 
 
 def tabla(tipo, n=60, atributos=6, semilla=0):
@@ -171,7 +184,7 @@ class TestSeleccionEmbebida(WidgetTest):
 
     def test_ningun_atributo_supera_el_umbral(self):
         datos = tabla(REG)
-        self.crea(estimator_index=1, threshold_mode=PERSONALIZADO,
+        self.crea(**modelo(REG, 1), threshold_mode=PERSONALIZADO,
                   threshold_value=999.0)
         salida = self.envia(datos)
         self.assertEqual(self.nombres(salida), [])
@@ -187,7 +200,9 @@ class TestSeleccionEmbebida(WidgetTest):
                 w.max_features_spin.isEnabled(), w.max_features)
 
     def test_ajustes_guardados_con_los_datos_despues(self):
-        ajustes = dict(estimator_index=5, threshold_mode=PERSONALIZADO,
+        ajustes = dict(classification_estimator="extra_trees",
+                       regression_estimator="decision_tree",
+                       threshold_mode=PERSONALIZADO,
                        threshold_value=0.12, limit_max_features=True,
                        max_features=3, auto_apply=False)
         self.crea(**ajustes)
@@ -209,60 +224,94 @@ class TestSeleccionEmbebida(WidgetTest):
             self.assertEqual(guardado[clave], valor, clave)
 
     def test_ajuste_guardado_de_regresion(self):
-        self.crea(estimator_index=9, threshold_mode=MEDIANA)
+        self.crea(**modelo(REG, 9), threshold_mode=MEDIANA)
         datos = tabla(REG)
         self.envia(datos)
         self.sin_errores()
         self.assertEqual(self.widget.estimator_combo.currentText(), "AdaBoost")
         self.assertEqual(self.nombres(), esperado(datos, REG, 9, MEDIANA))
 
-    # Dos fallos encontrados con estos tests, sin corregir (lo decide el
-    # usuario). Las listas de estimadores de clasificación (8) y de regresión
-    # (10) no tienen el mismo orden, y el widget guarda solo la posición:
-    # 1. Al pasar de una tabla de un tipo a otra del otro, cambia de modelo sin
-    #    avisar. Para reproducirlo: elegir «Bosque Aleatorio» (posición 4) con
-    #    iris y enviar después housing: calcula con «Descenso de Gradiente
-    #    Estocástico (SGD)», la posición 4 de regresión.
-    # 2. Una posición de regresión que no existe en clasificación (8 o 9) se
-    #    pierde: con una tabla de clasificación pasa a 0 y, al volver a la de
-    #    regresión, queda «Regresión Lineal». Para reproducirlo: elegir
-    #    «AdaBoost» con housing, enviar iris y otra vez housing.
-    @unittest.expectedFailure
-    def test_el_mismo_modelo_al_cambiar_de_tipo(self):
-        self.crea(estimator_index=4)  # Bosque Aleatorio en clasificación
-        self.envia(tabla(CLAS))
-        self.assertEqual(self.widget.estimator_combo.currentText(),
-                         "Bosque Aleatorio")
-        datos = tabla(REG)
-        self.envia(datos)
-        self.assertEqual(self.widget.estimator_combo.currentText(),
-                         "Bosque Aleatorio")
-        self.assertEqual(self.nombres(), esperado(datos, REG, 6))
+    def test_ida_y_vuelta_entre_tipos(self):
+        # Cada tipo conserva el modelo que se eligió con él; si el elegido
+        # existe en los dos tipos, pasa también al otro
+        clas, reg = ESTIMADORES[CLAS], ESTIMADORES[REG]
+        nombres_reg = [nombre for nombre, _ in reg]
+        datos = {CLAS: tabla(CLAS, atributos=4), REG: tabla(REG, atributos=4)}
+        for i_clas in range(len(clas)):
+            for i_reg in range(len(reg)):
+                with self.subTest(clas=clas[i_clas][0], reg=reg[i_reg][0]):
+                    self.crea(threshold_mode=MEDIANA)
+                    self.envia(datos[CLAS])
+                    simulate.combobox_activate_index(
+                        self.widget.estimator_combo, i_clas)
+                    self.envia(datos[REG])
+                    nombre_clas = clas[i_clas][0]
+                    if nombre_clas in nombres_reg:
+                        self.assertEqual(
+                            self.widget.estimator_combo.currentText(),
+                            nombre_clas)
+                    simulate.combobox_activate_index(
+                        self.widget.estimator_combo, i_reg)
+                    final_clas = i_clas
+                    nombres_clas = [nombre for nombre, _ in clas]
+                    if reg[i_reg][0] in nombres_clas:
+                        final_clas = nombres_clas.index(reg[i_reg][0])
+                    for tipo, indice in ((CLAS, final_clas), (REG, i_reg),
+                                         (CLAS, final_clas)):
+                        self.envia(datos[tipo])
+                        self.sin_errores()
+                        self.assertEqual(
+                            self.widget.estimator_combo.currentText(),
+                            ESTIMADORES[tipo][indice][0])
+                        self.assertEqual(self.nombres(), esperado(
+                            datos[tipo], tipo, indice, MEDIANA))
 
-    @unittest.expectedFailure
-    def test_un_modelo_de_regresion_no_se_pierde(self):
-        self.crea(estimator_index=9)  # AdaBoost en regresión
-        self.envia(tabla(REG))
-        self.envia(tabla(CLAS))
-        self.envia(tabla(REG))
-        self.assertEqual(self.widget.estimator_combo.currentText(), "AdaBoost")
+    def test_ajustes_de_la_0_1_6(self):
+        # Hasta la 0.1.6 se guardaba la posición, que valía para los dos tipos
+        # de tabla, y una que no existía en clasificación (8 o 9) pasaba a 0
+        datos = {CLAS: tabla(CLAS, atributos=4), REG: tabla(REG, atributos=4)}
+        for indice in range(10):
+            with self.subTest(indice=indice):
+                self.crea(estimator_index=indice, __version__=1)
+                clave_clas = CLAVES[CLAS][indice if indice < 8 else 0]
+                self.assertEqual(self.widget.classification_estimator,
+                                 clave_clas)
+                self.assertEqual(self.widget.regression_estimator,
+                                 CLAVES[REG][indice])
+                for tipo, posicion in ((REG, indice),
+                                       (CLAS, indice if indice < 8 else 0)):
+                    self.envia(datos[tipo])
+                    self.sin_errores()
+                    self.assertEqual(self.nombres(), esperado(
+                        datos[tipo], tipo, posicion))
+                guardado = self.widget.settingsHandler.pack_data(self.widget)
+                self.assertNotIn("estimator_index", guardado)
+                self.assertEqual(guardado["__version__"], 2)
 
-    # Un fallo encontrado con estos tests, sin corregir (lo decide el usuario).
-    # Con una tabla de menos columnas que el máximo de atributos, el widget
-    # recorta el ajuste, no solo el cálculo, y con la siguiente tabla más ancha
-    # sigue con el valor recortado sin avisar. Para reproducirlo: máximo de 5
-    # atributos con umbral personalizado 0, una tabla de 3 columnas y luego
-    # una de 8: elige 3, no 5.
-    @unittest.expectedFailure
+    def test_ajuste_desconocido(self):
+        self.crea(classification_estimator="no_existe",
+                  regression_estimator="tampoco")
+        for tipo in (CLAS, REG):
+            datos = tabla(tipo)
+            self.envia(datos)
+            self.sin_errores()
+            self.assertEqual(self.widget.estimator_combo.currentIndex(), 0)
+            self.assertEqual(self.nombres(), esperado(datos, tipo))
+
     def test_una_tabla_estrecha_no_cambia_el_ajuste(self):
         self.crea(threshold_mode=PERSONALIZADO, threshold_value=0.0,
                   limit_max_features=True, max_features=5)
         self.envia(tabla(REG, atributos=3))
         self.assertEqual(len(self.nombres()), 3)
+        self.assertIn("Máximo de atributos: se usan 3, no los 5 pedidos",
+                      self.widget.info_label.text())
         datos = tabla(REG, atributos=8)
         self.envia(datos)
         self.assertEqual(self.widget.max_features, 5)
+        self.assertEqual(self.nombres(),
+                         esperado(datos, REG, 0, PERSONALIZADO, 0.0, 5))
         self.assertEqual(len(self.nombres()), 5)
+        self.assertNotIn("pedidos", self.widget.info_label.text())
 
     # Casos límite
 
@@ -291,7 +340,7 @@ class TestSeleccionEmbebida(WidgetTest):
     def test_tabla_vacia(self):
         self.crea()
         self.envia(tabla(CLAS)[:0])
-        self.sin_salida_y_con_error(self.widget.Error.selection_failed)
+        self.sin_salida_y_con_error(self.widget.Error.constant_target)
 
     def test_una_sola_columna(self):
         for tipo in (CLAS, REG):
@@ -300,7 +349,7 @@ class TestSeleccionEmbebida(WidgetTest):
                                            datos.domain.class_var))
             for estimador in range(len(ESTIMADORES[tipo])):
                 with self.subTest(tipo=tipo, estimador=estimador):
-                    self.crea(estimator_index=estimador,
+                    self.crea(**modelo(tipo, estimador),
                               limit_max_features=True, max_features=4)
                     self.envia(datos)
                     self.sin_errores()
@@ -314,7 +363,7 @@ class TestSeleccionEmbebida(WidgetTest):
                 datos.X[4, 1] = np.nan
             for estimador in range(len(ESTIMADORES[tipo])):
                 with self.subTest(tipo=tipo, estimador=estimador):
-                    self.crea(estimator_index=estimador)
+                    self.crea(**modelo(tipo, estimador))
                     salida = self.envia(datos)
                     try:
                         nombres = esperado(datos, tipo, estimador)
@@ -336,7 +385,7 @@ class TestSeleccionEmbebida(WidgetTest):
                 with self.subTest(tipo=tipo, estimador=estimador):
                     # Frente a scikit-learn con la misma matriz dispersa: SGD
                     # no da lo mismo con ella que con la densa
-                    self.crea(estimator_index=estimador)
+                    self.crea(**modelo(tipo, estimador))
                     self.envia(datos)
                     self.assertTrue(sp.issparse(self.widget.data.X))
                     self.sin_errores()
@@ -352,31 +401,27 @@ class TestSeleccionEmbebida(WidgetTest):
         datos = Table.from_numpy(Domain(
             [DiscreteVariable(f"d{i}", values=("p", "q", "r")) for i in range(4)],
             ContinuousVariable("y")), X, y)
-        self.crea(estimator_index=6)
+        self.crea(**modelo(REG, 6))
         self.envia(datos)
         self.sin_errores()
         self.assertEqual(self.nombres(), esperado(datos, REG, 6))
 
-    # Un fallo encontrado con estos tests, sin corregir (lo decide el usuario).
-    # Con el objetivo constante no hay nada que aprender, pero casi todos los
-    # estimadores devuelven importancias o coeficientes 0 y el widget envía
-    # atributos sin avisar (con umbral media o mediana, todos). Solo dan error
-    # los de clasificación que necesitan dos clases: regresión logística, SVM
-    # lineal, SGD y Gradient Boosting.
-    # Para reproducirlo: una tabla de regresión con y = 3 en todas las filas y
-    # Selección Embebida con Regresión Lineal: envía todos los atributos.
-    @unittest.expectedFailure
     def test_objetivo_constante(self):
         for tipo in (CLAS, REG):
             datos = tabla(tipo).copy()
             with datos.unlocked():
                 datos.Y[:] = 0
+                datos.Y[3] = np.nan
             for estimador in range(len(ESTIMADORES[tipo])):
                 with self.subTest(tipo=tipo, estimador=estimador):
-                    self.crea(estimator_index=estimador)
+                    self.crea(**modelo(tipo, estimador))
                     self.envia(datos)
-                    self.assertIsNone(self.salida())
-                    self.assertTrue(self.widget.Error.active)
+                    self.sin_salida_y_con_error(
+                        self.widget.Error.constant_target)
+                    # Y se va con una tabla buena
+                    self.envia(tabla(tipo))
+                    self.sin_errores()
+                    self.assertIsNotNone(self.salida())
 
     # Aplicación manual
 

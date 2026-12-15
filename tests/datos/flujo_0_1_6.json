@@ -1,0 +1,125 @@
+{
+ "E1": {
+  "tabla": "iris",
+  "atributos": [
+   "petal length",
+   "petal width"
+  ],
+  "texto": "2 de 4 atributos seleccionados."
+ },
+ "E2": {
+  "tabla": "housing",
+  "atributos": [
+   "CRIM",
+   "INDUS",
+   "RAD",
+   "PTRATIO",
+   "LSTAT"
+  ],
+  "texto": "5 de 13 atributos seleccionados."
+ },
+ "E3": {
+  "tabla": "housing",
+  "atributos": [
+   "RM",
+   "DIS",
+   "LSTAT"
+  ],
+  "texto": "3 de 13 atributos seleccionados."
+ },
+ "E4": {
+  "tabla": "iris",
+  "atributos": [
+   "petal length",
+   "petal width"
+  ],
+  "texto": "2 de 4 atributos seleccionados."
+ },
+ "E5": {
+  "tabla": "housing",
+  "atributos": [
+   "RM",
+   "PTRATIO",
+   "LSTAT"
+  ],
+  "texto": "3 de 13 atributos seleccionados."
+ },
+ "E6": {
+  "tabla": "iris",
+  "atributos": [
+   "sepal length",
+   "sepal width",
+   "petal length",
+   "petal width"
+  ],
+  "texto": "4 de 4 atributos seleccionados."
+ },
+ "W1": {
+  "tabla": "iris",
+  "atributos": [
+   "petal length",
+   "petal width"
+  ],
+  "texto": "2 de 4 atributos seleccionados."
+ },
+ "W2": {
+  "tabla": "housing",
+  "atributos": [
+   "NOX",
+   "DIS",
+   "RAD",
+   "PTRATIO",
+   "LSTAT"
+  ],
+  "texto": "5 de 13 atributos seleccionados."
+ },
+ "W3": {
+  "tabla": "housing",
+  "atributos": [
+   "CHAS",
+   "NOX",
+   "RM",
+   "DIS",
+   "PTRATIO"
+  ],
+  "texto": "5 de 13 atributos seleccionados."
+ },
+ "W4": {
+  "tabla": "iris",
+  "atributos": [
+   "sepal length",
+   "sepal width",
+   "petal length",
+   "petal width"
+  ],
+  "texto": "4 de 4 atributos seleccionados."
+ },
+ "W5": {
+  "tabla": "iris",
+  "atributos": [
+   "sepal width",
+   "petal length",
+   "petal width"
+  ],
+  "texto": "3 de 4 atributos seleccionados."
+ },
+ "U1": {
+  "tabla": "iris",
+  "atributos": [
+   "sepal length",
+   "sepal width",
+   "petal length",
+   "petal width"
+  ],
+  "texto": "4 de 4 atributos seleccionados."
+ },
+ "U2": {
+  "tabla": "housing",
+  "atributos": [
+   "RM",
+   "PTRATIO",
+   "LSTAT"
+  ],
+  "texto": "3 de 13 atributos seleccionados."
+ }
+}

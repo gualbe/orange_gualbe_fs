@@ -2,6 +2,8 @@
 # Copyright (C) 2026 Gualberto Asencio Cortés
 # Part of orange_gualbe_fs. See the LICENSE and NOTICE files for details.
 
+import numpy as np
+
 from Orange.data import Domain
 
 
@@ -25,18 +27,38 @@ def reduce_domain(data, mask):
     return data.transform(new_domain), selected
 
 
-def rebuild_combo(combo, widget, attr_name, items):
-    """Reemplaza los items de un QComboBox (etiqueta, ...) segun una lista que
-    cambia con los datos de entrada (p.ej. estimadores validos para el tipo de
-    problema), y ajusta el Setting `attr_name` de `widget` si el indice
-    seleccionado ha dejado de ser valido."""
+def constant_target(data):
+    """True si la variable objetivo tiene menos de dos valores distintos (sin
+    contar los ausentes): con ella no hay nada que aprender."""
+    y = data.Y if data.Y.ndim == 1 else data.Y[:, 0]
+    y = y[~np.isnan(y)]
+    return len(y) == 0 or np.min(y) == np.max(y)
+
+
+def keys_of(options):
+    """Claves de una lista de opciones (clave, etiqueta, ...)."""
+    return [option[0] for option in options]
+
+
+def fill_combo(combo, options, key):
+    """Pone en el QComboBox las etiquetas de `options` (clave, etiqueta, ...) y
+    marca la opción de clave `key`, o la primera si no está. Devuelve la clave
+    marcada (None si no hay opciones)."""
     combo.clear()
-    combo.addItems([item[0] for item in items])
-    combo.setEnabled(bool(items))
-    if not items:
-        return
-    index = getattr(widget, attr_name)
-    if index >= len(items):
-        index = 0
-    setattr(widget, attr_name, index)
+    combo.addItems([option[1] for option in options])
+    combo.setEnabled(bool(options))
+    if not options:
+        return None
+    keys = keys_of(options)
+    index = keys.index(key) if key in keys else 0
     combo.setCurrentIndex(index)
+    return keys[index]
+
+
+def clipped_note(what, requested, used):
+    """Texto que explica que se ha usado menos de lo pedido porque la tabla no
+    tiene tantos atributos ("" si no hay recorte)."""
+    if used >= requested:
+        return ""
+    return (f"{what}: se usan {used}, no los {requested} pedidos, porque la "
+            f"tabla no tiene más atributos.")

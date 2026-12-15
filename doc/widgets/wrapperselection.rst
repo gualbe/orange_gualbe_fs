@@ -113,3 +113,15 @@ Notas importantes
   cruzada). Por eso este widget no aplica los cambios automáticamente:
   hay que pulsar **Apply** después de ajustar los parámetros.
 - Si hay valores ausentes, imputa antes con el widget "Impute" de Orange.
+- Si la tabla tiene menos atributos de los que pides, se usan los que hay y
+  el texto de *Resultado* lo dice. Lo que pediste se guarda tal cual: con
+  una tabla más ancha se vuelve a usar.
+- Si la variable objetivo no tiene al menos dos valores distintos, el widget
+  da un error y no envía nada: no hay nada que aprender.
+- Con **RFE** o **SFS**, si pides tantos atributos como tiene la tabla o
+  más, se conservan todos.
+- Hacen falta al menos 2 atributos para elegir entre ellos.
+- El modelo base y la métrica se recuerdan por separado para clasificación
+  y para regresión: al cambiar de tabla, cada tipo vuelve a lo que elegiste
+  con él. **Bosque Aleatorio** y la métrica automática, que existen en los
+  dos, se conservan al cambiar de tipo.
