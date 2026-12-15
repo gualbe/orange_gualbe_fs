@@ -30,8 +30,26 @@ Antes de tocar widgets, ayuda o empaquetado lee
 | Selección Embebida | `owembeddedselection.py` / `OWEmbeddedSelection` | `SelectFromModel` con 8 estimadores de clasificación y 10 de regresión, umbral media/mediana/personalizado y máximo de atributos opcional (`gui.spin(..., checked=...)`). `auto_apply=True`. |
 
 Lógica común en `widgets/utils.py`: `problem_type(data)`, `reduce_domain(data,
-mask)`, `rebuild_combo(combo, widget, attr_name, items)`. Todo widget nuevo las
-reutiliza (`from orangecontrib.orange_gualbe_fs.widgets.utils import ...`).
+mask)`, `constant_target(data)` (objetivo con menos de dos valores: error y sin
+salida), `fill_combo(combo, options, key)` y `keys_of(options)` para los
+desplegables con opciones `(clave, etiqueta, ...)`, y `clipped_note(what,
+requested, used)` para decir en el resultado que la tabla no da para lo pedido.
+Todo widget nuevo las reutiliza (`from orangecontrib.orange_gualbe_fs.widgets.utils
+import ...`).
+
+Reglas de los ajustes (desde la 0.1.7):
+
+- Los desplegables guardan una **clave estable**, nunca la posición ni el texto, y
+  la elección que depende del tipo de tabla se guarda **por tipo**
+  (`classification_estimator`, `regression_estimator`, `*_scoring` en Wrapper).
+  No cambies las claves de `ESTIMATORS` y `SCORING`: van en los flujos guardados.
+- **Una tabla estrecha no toca lo guardado**: nada de `setMaximum` en los spins
+  que dependen del número de atributos; el recorte se hace en `commit()` y se
+  explica con `clipped_note`.
+- Si cambia el formato de un ajuste, sube `settings_version` y migra en
+  `migrate_settings` de forma que el flujo antiguo calcule lo mismo que antes.
+  `tests/datos/flujo_0_1_6.ows` (generado con `generar_flujo_0_1_6.py` y la 0.1.6
+  instalada) lo comprueba con `test_flujos_antiguos.py`.
 
 ## Estructura
 
@@ -42,10 +60,14 @@ reutiliza (`from orangecontrib.orange_gualbe_fs.widgets.utils import ...`).
   y `captura_*.png`), regenerables con `python assets/generar_imagenes.py
   [--capturas]`. Paleta: filtro azul, wrapper violeta, embebida verde; nodos
   propios en `#FFA85C` con anillo discontinuo.
-- `tests/`: `test_filtro_univariante.py` cubre el Filtro Univariante; Selección
-  Wrapper y Selección Embebida aún no tienen tests propios, solo la prueba de humo
-  de `../orange-hub/scripts/probar.sh`. `comun.py` aísla los ajustes y usa el código
-  del repo: se importa antes que nada de Orange.
+- `tests/`: un `test_*.py` por widget (`test_filtro_univariante.py`,
+  `test_seleccion_wrapper.py`, `test_seleccion_embebida.py`) más
+  `test_flujos_antiguos.py`, que abre el flujo de la 0.1.6 de `tests/datos/`.
+  Comparan cada combinación con scikit-learn llamado directamente y cubren
+  ajustes guardados, ida y vuelta entre clasificación y regresión, tablas
+  estrechas y casos límite. `comun.py` aísla los ajustes y usa el código del
+  repo: se importa antes que nada de Orange. Cada fichero tarda menos de 1 minuto
+  en cada app.
 
 ## Pruebas
 
