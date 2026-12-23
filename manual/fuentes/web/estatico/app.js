@@ -94,7 +94,7 @@
       a.addEventListener('click', function (e) {
         if (e.metaKey || e.ctrlKey || e.shiftKey) return;
         e.preventDefault();
-        var mini = a.querySelector('img'), fc = a.parentNode.querySelector('figcaption');
+        var mini = a.querySelector('img'), fig = a.closest('figure'), fc = fig && fig.querySelector('figcaption');
         img.src = a.href;
         img.alt = mini.alt;
         img.width = mini.getAttribute('width');

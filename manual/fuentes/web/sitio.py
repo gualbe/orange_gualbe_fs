@@ -141,7 +141,7 @@ def _tema(acento, texto=None):
 class _Pagina:
     def __init__(self, titulo, padre=None, resumen=None, icono=None):
         self.titulo, self.padre, self.resumen, self.icono = titulo, padre, resumen, icono
-        self.trozos, self.apartados, self.hijas, self.ids = [], [], [], set()
+        self.trozos, self.apartados, self.hijas, self.ids, self.imagenes = [], [], [], set(), set()
         self.ruta = ruta_de(titulo)
 
     @property
@@ -338,6 +338,7 @@ class Sitio:
     # ---------------------------------------------------------- imágenes
     def _copia(self, ruta):
         """Deja la imagen en assets/img, optimizada, y devuelve (nombre, ancho, alto)."""
+        ruta = os.path.realpath(ruta)
         if ruta in self._img:
             return self._img[ruta]
         base, ext = os.path.splitext(os.path.basename(ruta))
@@ -374,19 +375,37 @@ class Sitio:
         self._img[ruta] = r
         return r
 
+    def _ampliable(self, ruta, alt, borde, estilo=""):
+        n, w, h = self._copia(ruta)
+        self.pag.imagenes.add(os.path.realpath(ruta))
+        return (f'<a class="ampliar"{estilo} href="../assets/img/{n}">'
+                f'<img src="../assets/img/{n}" width="{w}" height="{h}" loading="lazy" decoding="async"'
+                f'{" class=borde" if borde else ""} alt="{esc(plano(alt))}"></a>')
+
+    def _ancho(self, ruta):
+        n, w, _ = self._copia(ruta)
+        return w if n.endswith(".svg") else w / 2
+
     def figura(self, ruta, pie, alt=None, ancho=None, borde=True, numerada=True):
         """Imagen que se amplía al pulsarla. ``ancho``: en px de pantalla (por defecto, el
-        de una captura de pantalla Retina: la mitad de sus píxeles)."""
-        n, w, h = self._copia(ruta)
-        if ancho is None:
-            ancho = w if n.endswith(".svg") else w / 2
+        de una captura de pantalla Retina: la mitad de sus píxeles).
+
+        ``ruta`` puede ser una lista de (ruta, ancho[, alt]): varias imágenes lado a lado, con
+        un solo pie y un solo número. Cada una se amplía por separado."""
+        if isinstance(ruta, (list, tuple)):
+            partes = [(r, a or self._ancho(r), x[0] if x else f"{plano(alt or pie)} (imagen {k} de {len(ruta)})")
+                      for k, (r, a, *x) in enumerate(ruta, 1)]
+            ancho = ancho or sum(a for _, a, _ in partes) + 16 * (len(partes) - 1)
+            img = '<div class="pareja">' + "".join(
+                self._ampliable(r, x, borde, f' style="--a:{round(a)}"') for r, a, x in partes) + "</div>"
+        else:
+            ancho = ancho or self._ancho(ruta)
+            img = self._ampliable(ruta, alt or pie, borde)
         num = ""
         if numerada:
             self.nfig += 1
             num = f"<strong>Figura {self.nfig}.</strong> "
-        self.html(f'<figure style="max-width:{round(ancho)}px"><a class="ampliar" href="../assets/img/{n}">'
-                  f'<img src="../assets/img/{n}" width="{w}" height="{h}" loading="lazy" decoding="async"'
-                  f'{" class=borde" if borde else ""} alt="{esc(plano(alt or pie))}"></a>'
+        self.html(f'<figure style="max-width:{round(ancho)}px">{img}'
                   f"<figcaption>{num}{rico(pie)}</figcaption></figure>")
 
     def iconos(self, filas):

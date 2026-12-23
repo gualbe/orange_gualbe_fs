@@ -26,6 +26,7 @@ def _ref(nombre, crudo, texto, linea, inliner, options=None, content=None):
     visible, _, destino = texto.partition("<")
     n = nodes.reference(crudo, visible.strip())
     n["etiqueta"] = " ".join((destino.rstrip("> \n") or visible).split())
+    n["propio"] = bool(destino)             # trae su texto, no solo la etiqueta
     return [n], []
 
 
@@ -54,15 +55,29 @@ def _linea(n):
     return Html("".join(s))
 
 
-def ayuda(sitio, ruta, nivel=3, omite=()):
+def ayuda(sitio, ruta, nivel=3, omite=(), rubricas=None, referencias=None, negritas=False):
     """Escribe en la página en curso la ayuda de ``ruta``, sin su título.
 
     ``nivel``: el de sus apartados. ``omite``: títulos de apartados que no hacen falta.
+    ``rubricas``: nivel de cada ``rubric`` según su clase; sin él, el nivel en curso.
+    ``referencias``: etiqueta de un ``:ref:`` → título de la página o del apartado del manual al
+    que lleva, que hace también de texto si la referencia no trae el suyo.
+    ``negritas``: los párrafos que son solo una negrita salen como apartados.
+
+    Se salta las imágenes que ya estén en la página.
     """
     with open(ruta, encoding="utf-8") as f:
         doc = publish_doctree(f.read(), source_path=ruta, settings_overrides=dict(
             report_level=3, halt_level=3, file_insertion_enabled=True, raw_enabled=False))
     faltan = set(omite)
+    destinos = {" ".join(k.split()).casefold(): v for k, v in (referencias or {}).items()}
+    for x in doc.findall(nodes.reference):
+        titulo = destinos.get(x.get("etiqueta", "").casefold())
+        if titulo:
+            x["refuri"] = titulo            # si el manual no tiene ese título, será un error
+            del x["etiqueta"]
+            if not x["propio"]:
+                x.children = [nodes.Text(titulo)]
 
     def celda(n):
         """HTML de una celda o de un elemento de lista, que puede llevar de todo dentro."""
@@ -93,6 +108,11 @@ def ayuda(sitio, ruta, nivel=3, omite=()):
                     continue
                 sitio.h(niv, t, referencia=False)
                 recorre(x, niv + 1)
+            elif isinstance(x, nodes.rubric):
+                niveles = [(rubricas or {})[c] for c in x["classes"] if c in (rubricas or {})]
+                sitio.h(niveles[0] if niveles else niv, x.astext(), referencia=False)
+            elif negritas and isinstance(x, nodes.paragraph) and len(x.children) == 1 and isinstance(x[0], nodes.strong):
+                sitio.h(niv, x.astext().rstrip(":"), referencia=False)
             elif isinstance(x, nodes.paragraph):
                 sitio.p(_linea(x))
             elif isinstance(x, nodes.bullet_list):
@@ -111,7 +131,10 @@ def ayuda(sitio, ruta, nivel=3, omite=()):
             elif isinstance(x, (nodes.image, nodes.figure)):
                 im = x if isinstance(x, nodes.image) else x.next_node(nodes.image)
                 pie = x.next_node(nodes.caption) if isinstance(x, nodes.figure) else None
-                sitio.figura(os.path.normpath(os.path.join(os.path.dirname(ruta), im["uri"])),
+                fichero = os.path.realpath(os.path.join(os.path.dirname(ruta), im["uri"]))
+                if fichero in sitio.pag.imagenes:
+                    continue
+                sitio.figura(fichero,
                              _linea(pie) if pie else im.get("alt", ""), alt=im.get("alt"), numerada=False)
             elif x.tagname in TONOS:
                 sitio.caja(*TONOS[x.tagname], *[_linea(i) for i in x.children])

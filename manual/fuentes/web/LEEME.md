@@ -31,10 +31,10 @@ La configuración está descrita en la propia clase. Después, en el orden del m
 | `tabla(cabecera, filas, primera=True)` | Con `primera`, la primera columna da nombre a la fila. `cabecera` puede ser `None` |
 | `ficha([(nombre, valor)])` | Resumen de un ejercicio o de un widget |
 | `caja(tono, rótulo, *párrafos)` | Recuadro: verde, rojo, azul, violeta, acento o gris |
-| `figura(ruta, pie, alt, ancho, borde, numerada)` | Se amplía al pulsarla. PNG → WebP; SVG, tal cual |
+| `figura(ruta, pie, alt, ancho, borde, numerada)` | Se amplía al pulsarla. PNG → WebP; SVG, tal cual. Con una lista de `(ruta, ancho, alt)` como `ruta`, varias lado a lado con un solo pie y un solo número |
 | `codigo(texto)`, `iconos([(icono, nombre, texto)])` | |
 | `descarga(ruta, rótulo, con=[])` | Botón. Un `.ows` con datos de su carpeta sale en un zip con ellos, y se avisa de que hay que descomprimirlo. `con`: más ficheros para el zip |
-| `with bloque("lado"):` | Dos columnas: un `bloque("texto")` y una figura. `"dos"`: figuras en pareja |
+| `with bloque("lado"):` | Dos columnas: un `bloque("texto")` y una figura. `"dos"`: figuras en pareja, cada una con su pie |
 | `html(trozo)` | Lo que no cubra lo anterior |
 | `escribe()` | Lo escribe todo, con el índice del buscador |
 
@@ -51,7 +51,10 @@ puede ser también el título de una página, con `_` en lugar de espacios.
    columna, saltos de página.
 3. Decide qué títulos abren página propia: los widgets y los ejercicios.
 4. Al acabar la página de cada widget, añade su ayuda con `ayuda()`. De la ayuda bilingüe
-   (bloques `lang-es` y `lang-en`) toma solo el español.
+   (bloques `lang-es` y `lang-en`) toma solo el español, y se salta las imágenes que ya estén en
+   la página. Opciones: `rubricas={"clase": nivel}`; `referencias={"etiqueta": "Título en el
+   manual"}`, para que los `:ref:` enlacen y se lean bien; `negritas=True`, si los apartados de tu
+   ayuda son párrafos en negrita.
 5. Añade los workflows de ejemplo, con su captura y `descarga()`, que ya incluye sus datos.
 6. Pon la llamada al final de `generar.sh`, seguida de `comprobar.py`.
 

@@ -289,7 +289,7 @@ def compara(docs, docx, paginas):
         primero = primero or titulo                     # antes del primer título: portada e índice
         if not primero or re.search(r"\t\s*\d+$", texto):
             continue
-        x = llano(texto)
+        x = llano(texto).lstrip("•◦▪")          # viñetas escritas como texto
         if titulo and x in ("Índice", "Contenido"):
             continue
         if titulo:
