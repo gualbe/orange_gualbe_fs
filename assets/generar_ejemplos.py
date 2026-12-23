@@ -13,7 +13,7 @@ Uso, con el Python de Orange.app (3.40; con la 3.41 no valdrían para la anterio
 import os
 import sys
 
-from ejemplos_lienzo import abre, datos_de_orange, dibuja, genera
+from ejemplos_lienzo import abre, datos_de_orange, dibuja, genera, termina
 
 FILTRO, WRAPPER, EMBEBIDA = "OWUnivariateSelection", "OWWrapperSelection", "OWEmbeddedSelection"
 ESTANDARIZAR = {"storedsettings": {"name": "", "preprocessors": [
@@ -169,8 +169,7 @@ def main():
             esquema, _, segundos = abre(ruta)
             dibuja(esquema, os.path.join(imagenes, ejemplo["fichero"][:-4] + ".png"))
             print(f"  abierto en {segundos:.1f} s")
-    sys.stdout.flush()
-    os._exit(0)         # sin destruir el lienzo, que a veces cierra Python con un fallo
+    termina()
 
 
 if __name__ == "__main__":
