@@ -22,9 +22,12 @@ import os
 import re
 import shutil
 import unicodedata
+import zipfile
 from html.parser import HTMLParser
 
 from PIL import Image
+
+from .comprobar import datos_de_ows
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 TONOS = ("verde", "rojo", "azul", "violeta", "acento", "gris")
@@ -306,10 +309,31 @@ class Sitio:
         self.html('<dl class="ficha">' + "".join(
             f"<div><dt>{rico(a, False)}</dt><dd>{rico(b)}</dd></div>" for a, b in filas) + "</dl>")
 
-    def descarga(self, ruta, texto):
-        n = self._descargable(ruta)
+    def descarga(self, ruta, texto, con=()):
+        """Botón de descarga. Un .ows que use datos de su misma carpeta sale en un zip con
+        ellos, porque solo no se abriría. ``con``: otros ficheros que deban ir en el zip."""
+        extra = list(dict.fromkeys([*datos_de_ows(ruta), *con]))
+        n = self._empaqueta(ruta, extra) if extra else self._descargable(ruta)
         self.html(f'<p class="cta"><a class="btn" href="../descargas/{esc(n)}" download>{rico(texto, False)}'
                   f"{self._peso(n)}</a></p>")
+        if extra:
+            nombres = [f"`{os.path.basename(x)}`" for x in extra]
+            lista = " y ".join(filter(None, [", ".join(nombres[:-1]), nombres[-1]]))
+            self.p(f"Descomprime el zip entero antes de abrir `{os.path.basename(ruta)}`: lleva también {lista}.", nota=True)
+
+    def _empaqueta(self, ruta, extra):
+        base = os.path.splitext(os.path.basename(ruta))[0]
+        if len({os.path.basename(x) for x in (ruta, *extra)}) != len(extra) + 1:
+            raise ValueError(f"en el zip de {base} hay dos ficheros con el mismo nombre")
+        destino = os.path.join(self.salida, "descargas", base + ".zip")
+        # con fecha fija: si nada cambia, el zip sale idéntico
+        with zipfile.ZipFile(destino, "w", zipfile.ZIP_DEFLATED) as z:
+            for x in (ruta, *extra):
+                i = zipfile.ZipInfo(f"{base}/{os.path.basename(x)}", (2020, 1, 1, 0, 0, 0))
+                i.compress_type, i.external_attr = zipfile.ZIP_DEFLATED, 0o644 << 16
+                with open(x, "rb") as f:
+                    z.writestr(i, f.read())
+        return base + ".zip"
 
     # ---------------------------------------------------------- imágenes
     def _copia(self, ruta):
@@ -376,6 +400,8 @@ class Sitio:
         destino = os.path.join(self.salida, "descargas", n)
         if not os.path.exists(destino):
             shutil.copyfile(ruta, destino)
+        elif open(ruta, "rb").read() != open(destino, "rb").read():
+            raise ValueError(f"dos descargas distintas se llaman {n}")
         return n
 
     def _peso(self, n):

@@ -14,9 +14,14 @@ Solo necesita la biblioteca estándar. Sale con 1 si encuentra algún problema.
 - Todo el texto del Word está en la web: títulos, párrafos, celdas y pies de figura.
 - El buscador (el de verdad, con JavaScriptCore en macOS) encuentra cada título y una
   palabra propia de cada página.
-- Las descargas son iguales a los ficheros del repo.
+- Las descargas, también lo que va dentro de un zip, son iguales a los ficheros del repo, y
+  ningún workflow se ofrece sin los datos que usa.
 """
+import base64
+import binascii
+import contextlib
 import glob
+import io
 import json
 import os
 import re
@@ -46,6 +51,27 @@ def falla(donde, que):
 def llano(t):
     """Sin espacios: el Word y el HTML los reparten de forma distinta."""
     return re.sub(r"\s+", "", unicodedata.normalize("NFC", t))
+
+
+def _texto_ows(datos):
+    """Un .ows como texto, con los ajustes guardados en pickle ya descodificados."""
+    s = datos.decode("utf-8", "replace")
+    for x in re.findall(r'format="pickle"[^>]*>([^<]+)<', s):
+        with contextlib.suppress(binascii.Error):
+            s += "\n" + base64.b64decode(x).decode("utf-8", "replace")
+    return s
+
+
+def datos_de_ows(ruta):
+    """Ficheros de la carpeta de un .ows que ese workflow nombra (sus datos)."""
+    if not ruta.endswith(".ows"):
+        return []
+    with open(ruta, "rb") as f:
+        texto = _texto_ows(f.read())
+    carpeta = os.path.dirname(os.path.abspath(ruta))
+    return [os.path.join(carpeta, f) for f in sorted(os.listdir(carpeta))
+            if not f.startswith((".", "__")) and not f.endswith((".ows", ".py")) and os.path.isfile(os.path.join(carpeta, f))
+            and re.search(r"(?<![\w-])" + re.escape(f) + r"(?!\w)", texto)]
 
 
 class Pagina(HTMLParser):
@@ -201,18 +227,21 @@ def ficheros(docs):
     return sorted(os.path.relpath(os.path.join(d, f), docs) for d, _, fs in os.walk(docs) for f in fs)
 
 
+def texto_de(nombre, datos):
+    ext = nombre.rsplit(".", 1)[-1].lower()
+    if ext in ("docx", "xlsx", "zip"):
+        with zipfile.ZipFile(io.BytesIO(datos)) as z:
+            return "\n".join(texto_de(x, z.read(x)) for x in z.namelist() if ext == "zip" or x.endswith((".xml", ".rels")))
+    return _texto_ows(datos) if ext == "ows" else datos.decode("utf-8", "replace")
+
+
 def revisa_ficheros(docs):
     yo = os.path.basename(os.path.expanduser("~"))
     personal = re.compile(PERSONAL.pattern + (rf"|\b{re.escape(yo)}/" if len(yo) > 3 else ""), re.I)
     for r in ficheros(docs):
         with open(os.path.join(docs, r), "rb") as f:
-            datos = f.read()
+            texto = texto_de(r, f.read())
         ext = r.rsplit(".", 1)[-1].lower()
-        if ext in ("docx", "xlsx", "zip"):
-            with zipfile.ZipFile(os.path.join(docs, r)) as z:
-                texto = "\n".join(z.read(x).decode("utf-8", "replace") for x in z.namelist() if x.endswith((".xml", ".rels")))
-        else:
-            texto = datos.decode("utf-8", "replace")
         if m := personal.search(texto):
             falla(r, f"ruta personal: …{texto[max(0, m.start() - 20):m.end() + 40]!r}…")
         if ext == "css":
@@ -317,16 +346,38 @@ def revisa_buscador(docs, paginas):
 
 
 def revisa_descargas(docs, docx):
+    """Cuántos ficheros se han comparado con el original, contando los de dentro de los zips."""
+    repo = {}
+    for d, ds, fs in os.walk(REPO):
+        ds[:] = [x for x in ds if x not in (".git", "build", "dist", ".venv", "docs")]
+        for f in fs:
+            repo.setdefault(f, []).append(os.path.join(d, f))
+    # el Word y el PDF se comparan con los de la carpeta del Word indicado
+    for d in {os.path.dirname(os.path.abspath(r)) for r in docx}:
+        repo.update({f: [os.path.join(d, f)] for f in os.listdir(d) if f.endswith((".docx", ".pdf"))})
+
+    def igual(donde, nombre, datos):
+        """Los originales iguales a este fichero."""
+        originales = repo.get(nombre, [])
+        bien = [x for x in originales if open(x, "rb").read() == datos]
+        if originales and not bien:
+            falla(donde, f"{nombre} es distinto del de {os.path.relpath(os.path.dirname(originales[0]), REPO)}/: vuelve a generar la web")
+        return bien
+
     n = 0
-    del_manual = {os.path.join(os.path.dirname(os.path.abspath(r)), f) for r in docx for f in os.listdir(os.path.dirname(os.path.abspath(r)))}
-    for r in glob.glob(os.path.join(docs, "descargas", "*")):
-        junto = [x for x in del_manual if os.path.basename(x) == os.path.basename(r)]
-        for d, ds, fs in [(os.path.dirname(x), [], [os.path.basename(x)]) for x in junto] or os.walk(REPO):
-            ds[:] = [x for x in ds if x not in (".git", "build", "dist", ".venv", "docs")]
-            if os.path.basename(r) in fs:
-                n += 1
-                if open(r, "rb").read() != open(os.path.join(d, os.path.basename(r)), "rb").read():
-                    falla(os.path.relpath(r, docs), f"distinto del de {os.path.relpath(d, REPO)}/: vuelve a generar la web")
+    for r in sorted(glob.glob(os.path.join(docs, "descargas", "*"))):
+        donde = os.path.relpath(r, docs)
+        if r.endswith(".zip"):
+            with zipfile.ZipFile(r) as z:
+                dentro = {os.path.basename(x): z.read(x) for x in z.namelist() if not x.endswith("/")}
+        else:
+            dentro = {os.path.basename(r): open(r, "rb").read()}
+        for nombre, datos in dentro.items():
+            bien = igual(donde, nombre, datos)
+            n += bool(bien)
+            for falta in [os.path.basename(x) for x in (datos_de_ows(bien[0]) if bien else ())]:
+                if falta not in dentro:
+                    falla(donde, f"{nombre} usa {falta}, que no se descarga con él: usa descarga()")
     return n
 
 

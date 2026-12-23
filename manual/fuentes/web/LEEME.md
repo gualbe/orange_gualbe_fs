@@ -32,7 +32,8 @@ La configuración está descrita en la propia clase. Después, en el orden del m
 | `ficha([(nombre, valor)])` | Resumen de un ejercicio o de un widget |
 | `caja(tono, rótulo, *párrafos)` | Recuadro: verde, rojo, azul, violeta, acento o gris |
 | `figura(ruta, pie, alt, ancho, borde, numerada)` | Se amplía al pulsarla. PNG → WebP; SVG, tal cual |
-| `codigo(texto)`, `iconos([(icono, nombre, texto)])`, `descarga(ruta, rótulo)` | |
+| `codigo(texto)`, `iconos([(icono, nombre, texto)])` | |
+| `descarga(ruta, rótulo, con=[])` | Botón. Un `.ows` con datos de su carpeta sale en un zip con ellos, y se avisa de que hay que descomprimirlo. `con`: más ficheros para el zip |
 | `with bloque("lado"):` | Dos columnas: un `bloque("texto")` y una figura. `"dos"`: figuras en pareja |
 | `html(trozo)` | Lo que no cubra lo anterior |
 | `escribe()` | Lo escribe todo, con el índice del buscador |
@@ -51,7 +52,7 @@ puede ser también el título de una página, con `_` en lugar de espacios.
 3. Decide qué títulos abren página propia: los widgets y los ejercicios.
 4. Al acabar la página de cada widget, añade su ayuda con `ayuda()`. De la ayuda bilingüe
    (bloques `lang-es` y `lang-en`) toma solo el español.
-5. Añade los workflows de ejemplo, con su captura y `descarga()`.
+5. Añade los workflows de ejemplo, con su captura y `descarga()`, que ya incluye sus datos.
 6. Pon la llamada al final de `generar.sh`, seguida de `comprobar.py`.
 
 No copies textos del manual al adaptador. Ahí solo van la portada y los resúmenes de las
