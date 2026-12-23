@@ -54,6 +54,12 @@ Reglas de los ajustes (desde la 0.1.7):
 ## Estructura
 
 - `orangecontrib/orange_gualbe_fs/widgets/`: widgets, `utils.py`, `icons/`.
+- `orangecontrib/orange_gualbe_fs/tutorials/`: los cuatro workflows de Help → Example
+  Workflows. No se editan a mano: se describen en `assets/generar_ejemplos.py` y se
+  regeneran con ese script y el Python de **Orange.app 3.40** (guardados con la 3.41 no
+  valdrían para la 3.40).
+- `manual/`: el Word y el PDF; en `manual/fuentes/`, con qué se hacen (ver «Manual»).
+- `docs/`: el manual web, **generado**; lo servirá GitHub Pages. No es `doc/`.
 - `doc/`: fuentes Sphinx de la ayuda (`index.rst` + `widgets/*.rst`). El HTML se
   genera en `orangecontrib/orange_gualbe_fs/_help/html` (ignorado en git).
 - `assets/`: imágenes del README (banner, `familias`, `flujo`, esquemas por widget
@@ -61,13 +67,34 @@ Reglas de los ajustes (desde la 0.1.7):
   [--capturas]`. Paleta: filtro azul, wrapper violeta, embebida verde; nodos
   propios en `#FFA85C` con anillo discontinuo.
 - `tests/`: un `test_*.py` por widget (`test_filtro_univariante.py`,
-  `test_seleccion_wrapper.py`, `test_seleccion_embebida.py`) más
-  `test_flujos_antiguos.py`, que abre el flujo de la 0.1.6 de `tests/datos/`.
-  Comparan cada combinación con scikit-learn llamado directamente y cubren
+  `test_seleccion_wrapper.py`, `test_seleccion_embebida.py`),
+  `test_flujos_antiguos.py`, que abre el flujo de la 0.1.6 de `tests/datos/`, y
+  `test_ejemplos.py`, que abre los cuatro ejemplos. `comprobar_wheel_ejemplos.py` no lo
+  lanza `probar.sh`: comprueba los ejemplos con el wheel instalado aparte.
+  Los de los widgets comparan cada combinación con scikit-learn llamado directamente y cubren
   ajustes guardados, ida y vuelta entre clasificación y regresión, tablas
   estrechas y casos límite. `comun.py` aísla los ajustes y usa el código del
   repo: se importa antes que nada de Orange. Cada fichero tarda menos de 1 minuto
   en cada app.
+
+## Manual (Word, PDF y web)
+
+Los tres salen del mismo texto, `contenido(m)` en `manual/fuentes/manual.py`; la web añade
+la ayuda de cada widget y los ejemplos. Los atributos y las puntuaciones salen de ejecutar
+los ejercicios en Orange, no están escritos a mano.
+
+```bash
+manual/fuentes/generar.sh                  # todo: capturas, Word, PDF y docs/ (1 min)
+python3 manual/fuentes/web/comprobar.py    # docs/ frente al Word, enlaces, buscador…
+```
+
+- Rehazlo si cambian los widgets, su ayuda, los ejemplos o la versión (`VERSION` en
+  `manual.py`). Al rehacer el Word hay que rehacer `docs/`, que lleva una copia.
+- No edites `docs/` ni el Word a mano.
+- `manual/fuentes/web/` es el generador **común a los seis add-ons**: se cambia solo aquí,
+  sin nombrar ninguno, y las seis copias deben ser idénticas: tras cambiarlo, rehaz `docs/`,
+  pasa `comprobar.py` y avisa a las otras sesiones para que lo copien. Su interfaz está en
+  su `LEEME.md`. Lo propio de fs va en `manual/fuentes/manual_web.py`.
 
 ## Pruebas
 
@@ -83,22 +110,26 @@ cada widget (método × puntuación × tipo de objetivo), no solo las habituales
 ## Ficheros comunes con los otros add-ons
 
 Iguales en todos salvo el nombre del paquete: `.github/workflows/publish.yml`,
-`.gitignore`, `LICENSE`, `doc/conf.py` (salvo idioma y estáticos), la estructura de
-`pyproject.toml` y la cabecera de `widgets/__init__.py` (`WIDGET_HELP_PATH`). Si un
-cambio toca uno de ellos, dilo en el informe a la coordinadora: probablemente haya
-que propagarlo (skill `orange-propagar`) y actualizar `../orange-hub/plantilla/`.
+`.gitignore`, `LICENSE`, `assets/ejemplos_lienzo.py`,
+`tests/comprobar_wheel_ejemplos.py`, `manual/fuentes/web/` (idéntico, sin excepción),
+`doc/conf.py` (salvo idioma y estáticos), la estructura de `pyproject.toml` y la
+cabecera de `widgets/__init__.py` (`WIDGET_HELP_PATH`). Si un cambio toca uno de
+ellos, dilo en el informe a la coordinadora: probablemente haya que propagarlo (skill `orange-propagar`) y actualizar `../orange-hub/plantilla/`.
 `../orange-hub/scripts/comparar.sh <ruta>` muestra cuánto difiere.
 
 ## Cierre obligatorio de cada mantenimiento
 
 Skill `orange-release`. En resumen: pruebas en verde → `version` en
 `pyproject.toml` (parche para correcciones, menor para funciones nuevas) →
-sección `## X.Y.Z (AAAA-MM-DD)` en `CHANGELOG.md` → si cambia un widget, su ayuda y
-el README (y las imágenes) → commit en `main` («Descripción (X.Y.Z)») →
+sección `## X.Y.Z (AAAA-MM-DD)` en `CHANGELOG.md` → si cambia un widget, su ayuda,
+el README (y las imágenes) y el manual → commit en `main` («Descripción (X.Y.Z)») →
 `../orange-hub/scripts/publicar.sh .` (push, release `vX.Y.Z`, CI a PyPI e
 instalación en Orange.app y Orange-Gualbe.app). Los cambios que solo afectan al
-repo (README de GitHub, CLAUDE.md, CHANGELOG) no necesitan versión nueva.
+repo (README de GitHub, CLAUDE.md, CHANGELOG, manual) no necesitan versión nueva.
 
 ## Pendientes conocidos
 
-- Falta la comprobación visual del usuario en el lienzo de Orange.
+- Falta la comprobación visual del usuario en el lienzo de Orange y la del Word en
+  Microsoft Word.
+- GitHub Pages sin activar (`main` / `docs`): hasta entonces, el enlace del README al
+  manual web da 404.
