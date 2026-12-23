@@ -59,7 +59,8 @@ Reglas de los ajustes (desde la 0.1.7):
   regeneran con ese script y el Python de **Orange.app 3.40** (guardados con la 3.41 no
   valdrían para la 3.40).
 - `manual/`: el Word y el PDF; en `manual/fuentes/`, con qué se hacen (ver «Manual»).
-- `docs/`: el manual web, **generado**; lo servirá GitHub Pages. No es `doc/`.
+- `docs/`: el manual web, **generado**; GitHub Pages lo sirve desde `main` en
+  https://gualbe.github.io/orange_gualbe_fs/ y lo actualiza con cada push. No es `doc/`.
 - `doc/`: fuentes Sphinx de la ayuda (`index.rst` + `widgets/*.rst`). El HTML se
   genera en `orangecontrib/orange_gualbe_fs/_help/html` (ignorado en git).
 - `assets/`: imágenes del README (banner, `familias`, `flujo`, esquemas por widget
@@ -131,5 +132,3 @@ repo (README de GitHub, CLAUDE.md, CHANGELOG, manual) no necesitan versión nuev
 
 - Falta la comprobación visual del usuario en el lienzo de Orange y la del Word en
   Microsoft Word.
-- GitHub Pages sin activar (`main` / `docs`): hasta entonces, el enlace del README al
-  manual web da 404.
