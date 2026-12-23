@@ -196,9 +196,12 @@ que él mismo asigna a cada atributo (`SelectFromModel`).
   vuelve a usar.
 - Si vas a usar `chi2`, todos los atributos deben ser no negativos (aplica
   antes una normalización si es necesario).
-- Si los datos tienen valores ausentes, imputa antes con el widget
-  **Impute** de Orange: las funciones de puntuación de scikit-learn no
-  admiten valores faltantes.
+- Si los datos tienen valores ausentes, rellénalos antes con el widget
+  **Impute** de Orange: las funciones de puntuación de scikit-learn no los
+  admiten. Al añadirlo no hace nada (viene en *Don't impute*): hay que
+  abrirlo y elegir un método. Si además usas **Data Sampler**, pon Impute
+  antes, no después: también transforma la variable objetivo y **Test and
+  Score** se negaría a evaluar.
 
 ## Ayuda dentro de Orange
 

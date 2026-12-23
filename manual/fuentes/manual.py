@@ -7,13 +7,25 @@
 Necesita python-docx, pymupdf, Pillow y LibreOffice, y lo que dejan capturas.py y graficos.py.
 Los atributos y puntuaciones salen de los resultados, no están escritos a mano."""
 import glob, json, os, re, subprocess, sys
+import xml.etree.ElementTree as ET
 from estilo import *
 
 R = {}
 for f in glob.glob(os.path.join(TRABAJO, "res_*.json")):
     R.update(json.load(open(f)))
 V = json.load(open(os.path.join(TRABAJO, "valores.json")))
-VERSION = "0.1.7"
+VERSION = "0.2.0"
+REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+
+def _ejemplo(ruta):
+    """(ruta, «1. Título», descripción) de un workflow de ejemplo, tal como lo enseña Orange."""
+    raiz = ET.parse(ruta).getroot()
+    n, titulo = re.fullmatch(r"\D+(\d+): (.+)", raiz.get("title")).groups()
+    return ruta, f"{n}. " + re.sub(r"\w", lambda x: x[0].upper(), titulo, count=1), raiz.get("description")
+
+
+EJEMPLOS = [_ejemplo(f) for f in sorted(glob.glob(os.path.join(REPO, "orangecontrib/orange_gualbe_fs/tutorials/*.ows")))]
 
 
 def A(clave, fmt="**{}**"):
@@ -214,6 +226,16 @@ def construye(paginas):
                   "**brown-selected**: 186 genes de levadura y 79 medidas.", "**heart_disease**: 303 pacientes de cardiología."], c)),
         "e1_file", 7.6, "El widget File con *iris* cargado.")
     m.caja("ojo", "Al abrirse, un widget puede mostrar los últimos ajustes que usaste, no los de fábrica. Comprueba siempre las opciones que indica cada paso.")
+
+    m.h(2, "Cuatro ejemplos ya montados", True)
+    m.p("El add-on trae cuatro flujos listos para abrir. Úsalos para ver un resultado en un minuto, o como punto de partida para tus datos.")
+    m.pasos(["En Orange, abre el menú **Help → Example Workflows**.",
+             "Elige uno de los que empiezan por **Selección de Atributos** y pulsa **Open**.",
+             "Lee las notas del lienzo: dicen qué widget abrir y en qué fijarte. Los datos se cargan solos."])
+    m.tabla(["Ejemplo", "Qué enseña", "Para seguir"], [
+        [t, d, s] for (_, t, d), s in zip(EJEMPLOS, ("Ejercicio 1", "Ejercicio 6", "Ejercicios 4 y 5", "Ejercicio 7"), strict=True)], [5.4, 8.6, 3])
+    m.figura("3-tres-metodos", 16.5, "El tercer ejemplo, tal como se abre: los tres métodos eligen por separado y un diagrama de Venn muestra en qué coinciden.")
+    m.caja("truco", "Para probar uno con tus datos, abre **File** y elige tu tabla. Después revisa las opciones de los widgets de selección: el número de atributos y el modelo están pensados para los datos del ejemplo.")
 
     def ejercicio(n, titulo, objetivo, datos, widgets):
         m.h(2, f"Ejercicio {n}. {titulo}", True)

@@ -112,7 +112,13 @@ Notas importantes
   dirección "hacia atrás" (evalúan muchas combinaciones con validación
   cruzada). Por eso este widget no aplica los cambios automáticamente:
   hay que pulsar **Apply** después de ajustar los parámetros.
-- Si hay valores ausentes, imputa antes con el widget "Impute" de Orange.
+- Si hay valores ausentes, rellénalos antes con el widget **Impute** de
+  Orange. Al añadirlo no hace nada: viene en *Don't impute*, así que
+  ábrelo y elige un método, por ejemplo *Average/Most frequent*. Si vas a
+  apartar datos de prueba con **Data Sampler**, pon Impute **antes**, no
+  después: también transforma la variable objetivo y **Test and Score** se
+  negaría a evaluar (*Test and train datasets have different target
+  variables*).
 - Si la tabla tiene menos atributos de los que pides, se usan los que hay y
   el texto de *Resultado* lo dice. Lo que pediste se guarda tal cual: con
   una tabla más ancha se vuelve a usar.

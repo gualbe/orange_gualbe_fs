@@ -19,11 +19,12 @@ echo "1/4 Entorno"
 "$T/venv/bin/pip" -q --disable-pip-version-check install python-docx pymupdf pillow
 
 echo "2/4 Capturas y resultados de los ejercicios"
-pids=()
-for parte in 1 2 3 4 4b 5 6 7 8; do
-    "$ORANGE" capturas.py "$parte" > "$T/capturas_$parte.log" 2>&1 < /dev/null & pids+=($!)
-done
-for pid in "${pids[@]}"; do wait "$pid" || { echo "Ha fallado una captura: mira $T/capturas_*.log"; exit 1; }; done
+# De tres en tres, para no ocupar todo el ordenador
+printf '%s\n' 1 2 3 4 4b 5 6 7 8 | ORANGE="$ORANGE" xargs -P 3 -I{} \
+    sh -c '"$ORANGE" capturas.py {} > "$MANUAL_TRABAJO/capturas_{}.log" 2>&1 < /dev/null' \
+    || { echo "Ha fallado una captura: mira $T/capturas_*.log"; exit 1; }
+QT_QPA_PLATFORM=cocoa "$ORANGE" ../../assets/generar_ejemplos.py --imagenes "$T/img" > "$T/ejemplos.log" 2>&1 < /dev/null \
+    || { echo "Han fallado los workflows de ejemplo: mira $T/ejemplos.log"; exit 1; }
 
 echo "3/4 Gráficos y esquemas"
 "$ORANGE" graficos.py 2> /dev/null

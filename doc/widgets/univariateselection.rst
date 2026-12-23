@@ -93,10 +93,16 @@ Notas importantes
 - Si la variable objetivo no tiene al menos dos valores distintos, el widget
   da un error y no envía nada: no hay nada que aprender.
 - Si usas **chi2** y tienes valores negativos, normaliza antes los datos
-  (por ejemplo con el widget "Normalize" de Orange).
-- Si hay valores ausentes, imputa antes con el widget "Impute" de Orange:
-  las funciones de puntuación de scikit-learn no admiten valores
-  faltantes.
+  (en Orange, con **Preprocess** → *Normalize Features* → *Normalize to
+  interval [0, 1]*).
+- Si hay valores ausentes, rellénalos antes con el widget **Impute** de
+  Orange; las funciones de puntuación de scikit-learn no los admiten. Al
+  añadirlo no hace nada: viene en *Don't impute*, así que ábrelo y elige
+  un método, por ejemplo *Average/Most frequent*. Si vas a apartar datos
+  de prueba con **Data Sampler**, pon Impute **antes**, no después:
+  también transforma la variable objetivo y **Test and Score** se
+  negaría a evaluar (*Test and train datasets have different target
+  variables*).
 - **r_regression** no calcula p-valores, que necesitan **SelectFpr**,
   **SelectFdr** y **SelectFwe**: con esa combinación el widget muestra un
   error y no envía salida. Úsala con **SelectKBest** o

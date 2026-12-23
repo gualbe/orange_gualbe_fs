@@ -102,7 +102,13 @@ Notas importantes
   Los que existen en los dos (SGD, Árbol de Decisión, Bosque Aleatorio,
   Extra Trees, Gradient Boosting y AdaBoost) se conservan al cambiar de
   tipo.
-- Si hay valores ausentes, imputa antes con el widget "Impute" de Orange.
+- Si hay valores ausentes, rellénalos antes con el widget **Impute** de
+  Orange. Al añadirlo no hace nada: viene en *Don't impute*, así que
+  ábrelo y elige un método, por ejemplo *Average/Most frequent*. Si vas a
+  apartar datos de prueba con **Data Sampler**, pon Impute **antes**, no
+  después: también transforma la variable objetivo y **Test and Score** se
+  negaría a evaluar (*Test and train datasets have different target
+  variables*).
 - Con un umbral muy alto (o un valor personalizado grande) es posible que
   no quede ningún atributo seleccionado; el widget avisa de esta
   situación en lugar de fallar.
