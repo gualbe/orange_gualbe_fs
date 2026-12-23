@@ -4,6 +4,9 @@
 
 """Contenido del manual; lo escribe en Word y PDF en manual/ (o en la carpeta indicada).
 
+El texto está en contenido(m), que solo usa los métodos de estilo.Manual: manual_web.py lo
+recorre con otro objeto de la misma forma para escribir la versión web.
+
 Necesita python-docx, pymupdf, Pillow y LibreOffice, y lo que dejan capturas.py y graficos.py.
 Los atributos y puntuaciones salen de los resultados, no están escritos a mano."""
 import glob, json, os, re, subprocess, sys
@@ -62,7 +65,8 @@ assert set(R["e6_norm"]["attrs"]) & {"LSTAT"} and "LSTAT" not in R["e6_crudo"]["
 assert set(R["e1b"]["attrs"]) == set(R["e1"]["attrs"]) and V["rfecv_n"] == len(R["e4_rfecv"]["attrs"]) == 8
 
 
-def construye(paginas):
+def en_word(paginas):
+    """El documento de Word: portada, índice y contenido."""
     m = Manual(paginas)
     d = m.d
     cp = d.core_properties
@@ -83,6 +87,16 @@ def construye(paginas):
     q = m.p("Índice", tam=22, color=OSCURO, negrita=True, despues=8); q.paragraph_format.page_break_before = True
     ancla = d.add_paragraph()
 
+    contenido(m)
+
+    z = d.settings.element.find(qn("w:zoom"))
+    if z is not None:
+        z.set(qn("w:percent"), "100")
+    m.indice(ancla)
+    return m
+
+
+def contenido(m):
     # ------------------------------------------------------------ 1
     m.h(1, "1. Antes de empezar", True)
     m.p("Muchas tablas tienen más columnas de las necesarias. Algunas no aportan nada, otras repiten lo que ya dice una vecina. **Seleccionar atributos** es quedarse con las columnas que de verdad ayudan a predecir el objetivo. El resultado es un modelo más sencillo, más rápido y más fácil de explicar, a menudo casi igual de bueno.")
@@ -450,12 +464,6 @@ def construye(paginas):
     m.p("Si lo usas en un trabajo académico, puedes citarlo así:", junto=True)
     m.p(f"Asencio Cortés, G. (2026). *orange_gualbe_fs: add-on de selección de atributos para Orange Data Mining* (versión {VERSION}) [Software]. Zenodo. https://doi.org/10.5281/zenodo.24144443")
 
-    z = d.settings.element.find(qn("w:zoom"))
-    if z is not None:
-        z.set(qn("w:percent"), "100")
-    m.indice(ancla)
-    return m
-
 
 def _tres(m, c):
     n = m.pasos(["Carga `brown-selected.tab` y conéctalo **directamente** a **Filtro Univariante**.",
@@ -485,7 +493,7 @@ def main():
     docx = os.path.join(salida, "Manual_orange_gualbe_fs.docx")
     paginas = {}
     for vuelta in range(3):
-        m = construye(paginas)
+        m = en_word(paginas)
         m.d.save(docx)
         a_pdf(docx, salida)
         pdf = pymupdf.open(docx[:-5] + ".pdf")

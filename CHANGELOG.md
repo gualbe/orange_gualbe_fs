@@ -15,7 +15,8 @@ Cada versión se publica a la vez en GitHub (release `vX.Y.Z`) y en
      apartados.
 - Ayuda de los tres widgets: explica que **Impute** no hace nada hasta elegir un
   método y que debe ir antes de **Data Sampler**, no después.
-- Manual de usuario actualizado, con un apartado sobre los ejemplos.
+- Manual de usuario actualizado, con un apartado sobre los ejemplos, y nueva
+  [versión web](https://gualbe.github.io/orange_gualbe_fs/) con buscador.
 
 ## 0.1.7 (2026-12-15)
 

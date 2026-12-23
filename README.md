@@ -41,6 +41,8 @@ pip install orange_gualbe_fs
 Guía práctica con siete ejercicios paso a paso, capturas y soluciones. Usa
 datos que ya vienen con Orange:
 
+- [Manual en la web](https://gualbe.github.io/orange_gualbe_fs/), con buscador
+  y los ejemplos para descargar
 - [Manual en PDF](https://github.com/gualbe/orange_gualbe_fs/blob/main/manual/Manual_orange_gualbe_fs.pdf)
 - [Manual en Word](https://github.com/gualbe/orange_gualbe_fs/blob/main/manual/Manual_orange_gualbe_fs.docx)
 
@@ -250,6 +252,9 @@ python assets/generar_ejemplos.py
 **Manual.** El Word y el PDF de `manual/` se generan con
 `manual/fuentes/generar.sh` (en macOS, con Orange, Google Chrome y
 LibreOffice instalados), que repite las capturas y los cálculos en Orange.
+Del mismo texto sale la versión web de `docs/`, que publica GitHub Pages;
+[`manual/fuentes/web/LEEME.md`](https://github.com/gualbe/orange_gualbe_fs/blob/main/manual/fuentes/web/LEEME.md)
+explica cómo. No confundas `docs/` con `doc/`, la ayuda de Orange.
 
 ## Mantenimiento y publicación en PyPI
 

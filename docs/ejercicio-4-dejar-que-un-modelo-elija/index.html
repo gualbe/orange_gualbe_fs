@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ejercicio 4. Dejar que un modelo elija · Manual de orange_gualbe_fs</title>
+<meta name="description" content="Comparar tres formas de buscar el mejor grupo de columnas para un diagnóstico.">
+<meta name="author" content="Gualberto Asencio Cortés">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="Ejercicio 4. Dejar que un modelo elija · Manual de orange_gualbe_fs">
+<meta property="og:description" content="Comparar tres formas de buscar el mejor grupo de columnas para un diagnóstico.">
+<link rel="canonical" href="https://gualbe.github.io/orange_gualbe_fs/ejercicio-4-dejar-que-un-modelo-elija/">
+<meta property="og:url" content="https://gualbe.github.io/orange_gualbe_fs/ejercicio-4-dejar-que-un-modelo-elija/">
+<link rel="icon" type="image/svg+xml" href="../assets/icono.svg">
+<link rel="stylesheet" href="../assets/estilo.css">
+<script defer src="../assets/indice.js"></script>
+<script defer src="../assets/buscar.js"></script>
+<script defer src="../assets/app.js"></script>
+</head>
+<body class="p-pagina" data-raiz="../">
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<div class="layout">
+<aside class="side"><div class="brand-row"><a class="brand" href="../index.html"><span class="nodo"><img src="../assets/icono.svg" alt="" width="26" height="26"></span><span>Selección de Atributos<small>Manual de orange_gualbe_fs 0.2.0</small></span></a><button class="menu" type="button" aria-expanded="false" aria-controls="sidemenu">Menú</button></div><div class="sidemenu" id="sidemenu"><div role="search"><label for="q">Buscar en el manual</label><input id="q" type="search" autocomplete="off" spellcheck="false"><p id="cuenta" role="status"></p><ol id="resultados" hidden></ol></div><nav aria-label="Contenido del manual"><details><summary>1. Antes de empezar</summary><ol><li class="caplink"><a href="../1-antes-de-empezar/index.html">Ir al capítulo</a></li><li><a href="../1-antes-de-empezar/index.html#que-aprenderas">Qué aprenderás</a></li><li><a href="../1-antes-de-empezar/index.html#como-usar-este-manual">Cómo usar este manual</a></li></ol></details><details><summary>2. Instalación y primer vistazo</summary><ol><li class="caplink"><a href="../2-instalacion-y-primer-vistazo/index.html">Ir al capítulo</a></li><li><a href="../2-instalacion-y-primer-vistazo/index.html#instalar-desde-orange">Instalar desde Orange</a></li><li><a href="../2-instalacion-y-primer-vistazo/index.html#la-ventana-de-orange">La ventana de Orange</a></li><li><a href="../2-instalacion-y-primer-vistazo/index.html#las-partes-de-cualquier-widget-del-add-on">Las partes de cualquier widget del add-on</a></li><li><a href="../2-instalacion-y-primer-vistazo/index.html#orange-esta-en-ingles-pequena-chuleta">Orange está en inglés: pequeña chuleta</a></li></ol></details><details><summary>3. Qué método elegir</summary><ol><li class="caplink"><a href="../3-que-metodo-elegir/index.html">Ir al capítulo</a></li><li><a href="../3-que-metodo-elegir/index.html#lista-de-comprobacion-de-los-datos">Lista de comprobación de los datos</a></li></ol></details><details><summary>4. Los tres widgets, uno a uno</summary><ol><li class="caplink"><a href="../4-los-tres-widgets-uno-a-uno/index.html">Ir al capítulo</a></li><li><a href="../filtro-univariante/index.html">Filtro Univariante</a></li><li><a href="../seleccion-wrapper/index.html">Selección Wrapper</a></li><li><a href="../seleccion-embebida/index.html">Selección Embebida</a></li></ol></details><details open><summary>5. Ejercicios paso a paso</summary><ol><li class="caplink"><a href="../5-ejercicios-paso-a-paso/index.html">Ir al capítulo</a></li><li><a href="../5-ejercicios-paso-a-paso/index.html#como-cargar-los-datos-de-ejemplo">Cómo cargar los datos de ejemplo</a></li><li><a href="../cuatro-ejemplos-ya-montados/index.html">Cuatro ejemplos ya montados</a></li><li><a href="../ejercicio-1-tu-primera-seleccion/index.html">Ejercicio 1. Tu primera selección</a></li><li><a href="../ejercicio-2-que-influye-en-el-precio/index.html">Ejercicio 2. Qué influye en el precio</a></li><li><a href="../ejercicio-3-arreglar-datos-que-dan-error/index.html">Ejercicio 3. Arreglar datos que dan error</a></li><li><a href="../ejercicio-4-dejar-que-un-modelo-elija/index.html" aria-current="page">Ejercicio 4. Dejar que un modelo elija</a><ol><li><a href="#y-si-no-se-cuantas-quiero">¿Y si no sé cuántas quiero?</a></li><li><a href="#la-busqueda-paso-a-paso">La búsqueda paso a paso</a></li></ol></li><li><a href="../ejercicio-5-preguntar-al-bosque/index.html">Ejercicio 5. Preguntar al bosque</a></li><li><a href="../ejercicio-6-la-trampa-de-las-escalas/index.html">Ejercicio 6. La trampa de las escalas</a></li><li><a href="../ejercicio-7-ha-merecido-la-pena/index.html">Ejercicio 7. ¿Ha merecido la pena?</a></li></ol></details><details><summary>6. Solución de problemas</summary><ol><li class="caplink"><a href="../6-solucion-de-problemas/index.html">Ir al capítulo</a></li><li><a href="../6-solucion-de-problemas/index.html#mensajes">Mensajes</a></li><li><a href="../6-solucion-de-problemas/index.html#situaciones-habituales">Situaciones habituales</a></li></ol></details><details><summary>7. Soluciones de los retos</summary><ol><li class="caplink"><a href="../7-soluciones-de-los-retos/index.html">Ir al capítulo</a></li></ol></details><details><summary>8. Para tener a mano</summary><ol><li class="caplink"><a href="../8-para-tener-a-mano/index.html">Ir al capítulo</a></li><li><a href="../8-para-tener-a-mano/index.html#receta-rapida">Receta rápida</a></li><li><a href="../8-para-tener-a-mano/index.html#glosario">Glosario</a></li><li><a href="../8-para-tener-a-mano/index.html#mas-informacion-licencia-y-cita">Más información, licencia y cita</a></li></ol></details></nav><ul class="extra-links"><li><a href="../descargas/Manual_orange_gualbe_fs.pdf" download>Descargar PDF</a></li><li><a href="../descargas/Manual_orange_gualbe_fs.docx" download>Descargar Word</a></li><li><a href="https://github.com/gualbe/orange_gualbe_fs">Código en GitHub</a></li><li><a href="https://pypi.org/project/orange-gualbe-fs/">Paquete en PyPI</a></li></ul></div></aside>
+<main id="contenido">
+<nav class="crumbs" aria-label="Dónde estás"><a href="../index.html">Inicio</a> › <a href="../5-ejercicios-paso-a-paso/index.html">5. Ejercicios paso a paso</a> › <span>Ejercicio 4. Dejar que un modelo elija</span></nav>
+<article><header><h1><b>Ejercicio 4.</b> Dejar que un modelo elija</h1></header>
+<dl class="ficha"><div><dt>Objetivo</dt><dd>Comparar tres formas de buscar el mejor grupo de columnas para un diagnóstico</dd></div><div><dt>Datos</dt><dd><code>heart_disease.tab</code> · 303 filas · 13 atributos · objetivo categórico (2 clases)</dd></div><div><dt>Widgets</dt><dd>File → Impute → Selección Wrapper → Data Table</dd></div></dl>
+<figure style="max-width:672px"><a class="ampliar" href="../assets/img/e4-flujo.webp"><img src="../assets/img/e4-flujo.webp" width="2000" height="321" loading="lazy" decoding="async" class=borde alt="El flujo del ejercicio 4."></a><figcaption><strong>Figura 20.</strong> El flujo del ejercicio 4.</figcaption></figure>
+<div class="lado">
+<div class="texto">
+<ol class="pasos" start="1" style="--n:0"><li>Carga <code>heart_disease.tab</code> y conéctalo a <strong>Impute</strong>, con <strong>Average/Most frequent</strong>.</li><li>Conecta <strong>Impute</strong> a <strong>Selección Wrapper</strong> y este a <strong>Data Table</strong>.</li><li>Elige <strong>Eliminación Recursiva (RFE)</strong>, <strong>Regresión Logística</strong> y <strong>5</strong> atributos.</li><li>Pulsa <strong>Apply</strong>. Sin eso, los cambios no se aplican.</li></ol>
+</div>
+<figure style="max-width:288px"><a class="ampliar" href="../assets/img/e4-rfe.webp"><img src="../assets/img/e4-rfe.webp" width="718" height="806" loading="lazy" decoding="async" class=borde alt="RFE con Regresión Logística y 5 atributos."></a><figcaption><strong>Figura 21.</strong> RFE con Regresión Logística y 5 atributos.</figcaption></figure>
+</div>
+<div class="caja verde"><p class="rotulo">COMPRUEBA</p><p>RFE conserva <strong>gender</strong>, <strong>chest pain</strong>, <strong>exerc ind ang</strong>, <strong>major vessels colored</strong> y <strong>thal</strong>. Ha entrenado el modelo, ha quitado la columna menos importante y ha repetido hasta dejar cinco.</p></div>
+<h2 id="y-si-no-se-cuantas-quiero">¿Y si no sé cuántas quiero?<a class="ancla" href="#y-si-no-se-cuantas-quiero" aria-label="Enlace a este apartado">#</a></h2>
+<ol class="pasos" start="5" style="--n:4"><li>Cambia el método a <strong>RFECV</strong>, deja <em>Mínimo de atributos</em> = <strong>1</strong> y <em>cv</em> = <strong>5</strong>, y pulsa <strong>Apply</strong>.</li></ol>
+<figure style="max-width:576px"><a class="ampliar" href="../assets/img/g-rfecv.webp"><img src="../assets/img/g-rfecv.webp" width="1452" height="682" loading="lazy" decoding="async" alt="Aciertos de la regresión logística según el número de columnas, en validación cruzada."></a><figcaption><strong>Figura 22.</strong> Aciertos de la regresión logística según el número de columnas, en validación cruzada.</figcaption></figure>
+<div class="caja verde"><p class="rotulo">COMPRUEBA</p><p>RFECV se queda con <strong>8</strong>: gender, chest pain, rest ECG, exerc ind ang, ST by exercise, slope peak exc ST, major vessels colored y thal. A partir de ocho la curva deja de subir, así que añadir más no compensa.</p></div>
+<h2 id="la-busqueda-paso-a-paso">La búsqueda paso a paso<a class="ancla" href="#la-busqueda-paso-a-paso" aria-label="Enlace a este apartado">#</a></h2>
+<div class="lado">
+<div class="texto">
+<ol class="pasos" start="6" style="--n:5"><li>Cambia a <strong>Selección Secuencial (SFS)</strong> con <strong>5</strong> atributos y dirección <strong>Hacia adelante</strong>, y pulsa <strong>Apply</strong>.</li></ol>
+<p>Ahora salen <strong>chest pain</strong>, <strong>cholesterol</strong>, <strong>max HR</strong>, <strong>major vessels colored</strong> y <strong>thal</strong>.</p>
+<p>No coincide con RFE, y no es un error. RFE mira la importancia que el modelo da a cada columna; SFS mira cuánto mejora el acierto al añadirla.</p>
+<p>Lo interesante es lo que se repite: <strong>chest pain</strong>, <strong>major vessels colored</strong> y <strong>thal</strong> aparecen con los tres métodos. Son las apuestas más seguras.</p>
+</div>
+<figure style="max-width:269px"><a class="ampliar" href="../assets/img/e4-sfs.webp"><img src="../assets/img/e4-sfs.webp" width="684" height="1076" loading="lazy" decoding="async" class=borde alt="SFS hacia adelante con 5 atributos."></a><figcaption><strong>Figura 23.</strong> SFS hacia adelante con 5 atributos.</figcaption></figure>
+</div>
+<div class="caja rojo"><p class="rotulo">OJO</p><p>El tiempo crece deprisa. Con estos datos, la regresión logística responde en unos segundos. SFS con <strong>Bosque Aleatorio</strong> puede tardar un minuto o más, y Orange no responde mientras calcula.</p></div>
+<div class="caja violeta"><p class="rotulo">RETO 4</p><p>Repite SFS con dirección <strong>Hacia atrás</strong>. ¿Salen las mismas cinco columnas?</p><p><a href="../7-soluciones-de-los-retos/index.html">Ver la solución</a></p></div>
+</article>
+<nav class="pn" aria-label="Anterior y siguiente"><a class="prev" rel="prev" href="../ejercicio-3-arreglar-datos-que-dan-error/index.html"><small>Anterior</small>Ejercicio 3. Arreglar datos que dan error</a><a class="next" rel="next" href="../ejercicio-5-preguntar-al-bosque/index.html"><small>Siguiente</small>Ejercicio 5. Preguntar al bosque</a></nav>
+<footer class="pie">
+<p>Manual de orange_gualbe_fs, versión 0.2.0. © 2026 Gualberto Asencio Cortés.</p>
+<p>Software libre con licencia <a href="https://github.com/gualbe/orange_gualbe_fs/blob/main/LICENSE">GPL-3.0 o posterior</a>. Orange Data Mining y sus iconos son del Laboratorio de Bioinformática de la Universidad de Liubliana.</p>
+</footer>
+</main>
+</div>
+<dialog id="visor" aria-label="Imagen ampliada"><button type="button" class="cerrar">Cerrar</button><div class="lienzo"><img alt="" src="data:,"></div><p></p></dialog>
+</body>
+</html>

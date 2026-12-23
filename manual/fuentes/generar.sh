@@ -3,8 +3,8 @@
 # Copyright (C) 2026 Gualberto Asencio Cortés
 # Part of orange_gualbe_fs. See the LICENSE and NOTICE files for details.
 #
-# Rehace manual/Manual_orange_gualbe_fs.docx y .pdf (macOS).
-# Uso: manual/fuentes/generar.sh [carpeta de salida]
+# Rehace manual/Manual_orange_gualbe_fs.docx y .pdf, y la versión web de docs/ (macOS).
+# Uso: manual/fuentes/generar.sh [carpeta de salida]   (la web, en su subcarpeta docs/)
 # Necesita Orange.app, Google Chrome y LibreOffice. Lo intermedio va a $MANUAL_TRABAJO.
 set -euo pipefail
 cd "$(dirname "$0")"
@@ -14,11 +14,11 @@ ORANGE=/Applications/Orange.app/Contents/MacOS/python
 CHROME="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 T="$MANUAL_TRABAJO"; mkdir -p "$T/img"
 
-echo "1/4 Entorno"
+echo "1/5 Entorno"
 [ -x "$T/venv/bin/python" ] || python3 -m venv "$T/venv"
-"$T/venv/bin/pip" -q --disable-pip-version-check install python-docx pymupdf pillow
+"$T/venv/bin/pip" -q --disable-pip-version-check install python-docx pymupdf pillow docutils
 
-echo "2/4 Capturas y resultados de los ejercicios"
+echo "2/5 Capturas y resultados de los ejercicios"
 # De tres en tres, para no ocupar todo el ordenador
 printf '%s\n' 1 2 3 4 4b 5 6 7 8 | ORANGE="$ORANGE" xargs -P 3 -I{} \
     sh -c '"$ORANGE" capturas.py {} > "$MANUAL_TRABAJO/capturas_{}.log" 2>&1 < /dev/null' \
@@ -26,7 +26,7 @@ printf '%s\n' 1 2 3 4 4b 5 6 7 8 | ORANGE="$ORANGE" xargs -P 3 -I{} \
 QT_QPA_PLATFORM=cocoa "$ORANGE" ../../assets/generar_ejemplos.py --imagenes "$T/img" > "$T/ejemplos.log" 2>&1 < /dev/null \
     || { echo "Han fallado los workflows de ejemplo: mira $T/ejemplos.log"; exit 1; }
 
-echo "3/4 Gráficos y esquemas"
+echo "3/5 Gráficos y esquemas"
 "$ORANGE" graficos.py 2> /dev/null
 for n in banner familias univariante wrapper embebida; do
     svg="$PWD/../../assets/$n.svg"
@@ -40,5 +40,10 @@ for n in banner familias univariante wrapper embebida; do
     [ -s "$T/img/s_$n.png" ] || { echo "No se ha podido convertir $n.svg"; exit 1; }
 done
 
-echo "4/4 Word y PDF"
+echo "4/5 Word y PDF"
 "$T/venv/bin/python" manual.py "$@"
+
+echo "5/5 Versión web"
+if [ $# -gt 0 ]; then web="$1/docs"; man="$1"; else web=../../docs; man=..; fi
+"$T/venv/bin/python" manual_web.py "$web" "$man"
+"$T/venv/bin/python" web/comprobar.py "$web" "$man/Manual_orange_gualbe_fs.docx"
