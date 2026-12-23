@@ -36,6 +36,14 @@ O con `pip`, en el mismo entorno de Python que Orange:
 pip install orange_gualbe_fs
 ```
 
+## Manual de usuario
+
+Guía práctica con siete ejercicios paso a paso, capturas y soluciones. Usa
+datos que ya vienen con Orange:
+
+- [Manual en PDF](https://github.com/gualbe/orange_gualbe_fs/blob/main/manual/Manual_orange_gualbe_fs.pdf)
+- [Manual en Word](https://github.com/gualbe/orange_gualbe_fs/blob/main/manual/Manual_orange_gualbe_fs.docx)
+
 ## Qué familia de métodos elegir
 
 <p align="center">
@@ -221,6 +229,10 @@ cada release.
 ```bash
 python assets/generar_imagenes.py --capturas
 ```
+
+**Manual.** El Word y el PDF de `manual/` se generan con
+`manual/fuentes/generar.sh` (en macOS, con Orange, Google Chrome y
+LibreOffice instalados), que repite las capturas y los cálculos en Orange.
 
 ## Mantenimiento y publicación en PyPI
 
