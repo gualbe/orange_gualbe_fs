@@ -44,6 +44,12 @@ datos que ya vienen con Orange:
 - [Manual en PDF](https://github.com/gualbe/orange_gualbe_fs/blob/main/manual/Manual_orange_gualbe_fs.pdf)
 - [Manual en Word](https://github.com/gualbe/orange_gualbe_fs/blob/main/manual/Manual_orange_gualbe_fs.docx)
 
+## Workflows de ejemplo
+
+En Orange, menú **Help → Example Workflows**: cuatro flujos listos para abrir,
+cuyo título empieza por «Selección de Atributos», de una primera selección con
+iris a la comparación de los tres métodos con datos apartados.
+
 ## Qué familia de métodos elegir
 
 <p align="center">
@@ -228,6 +234,14 @@ cada release.
 
 ```bash
 python assets/generar_imagenes.py --capturas
+```
+
+**Workflows de ejemplo.** Se describen en `assets/generar_ejemplos.py`, que los
+monta con los widgets reales y los guarda en
+`orangecontrib/orange_gualbe_fs/tutorials/`:
+
+```bash
+python assets/generar_ejemplos.py
 ```
 
 **Manual.** El Word y el PDF de `manual/` se generan con

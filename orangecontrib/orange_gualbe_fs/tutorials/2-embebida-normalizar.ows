@@ -1,0 +1,41 @@
+<?xml version='1.0' encoding='utf-8'?>
+<scheme version="2.0" title="Selección de Atributos 2: por qué normalizar antes de elegir" description="Selección Embebida con la misma regresión lineal elige columnas distintas del precio de la vivienda según se normalicen o no los datos.">
+	<nodes>
+		<node id="0" name="File" qualified_name="Orange.widgets.data.owfile.OWFile" project_name="Orange3" version="" title="File" position="(100, 200)" />
+		<node id="1" name="Preprocess" qualified_name="Orange.widgets.data.owpreprocess.OWPreprocess" project_name="Orange3" version="" title="Normalizar" position="(290, 270)" />
+		<node id="2" name="Selección Embebida" qualified_name="orangecontrib.orange_gualbe_fs.widgets.owembeddedselection.OWEmbeddedSelection" project_name="orange_gualbe_fs" version="" title="Embebida (sin normalizar)" position="(480, 130)" />
+		<node id="3" name="Selección Embebida" qualified_name="orangecontrib.orange_gualbe_fs.widgets.owembeddedselection.OWEmbeddedSelection" project_name="orange_gualbe_fs" version="" title="Embebida (normalizada)" position="(480, 270)" />
+		<node id="4" name="Data Table" qualified_name="Orange.widgets.data.owtable.OWTable" project_name="Orange3" version="" title="Sin normalizar" position="(670, 130)" />
+		<node id="5" name="Data Table" qualified_name="Orange.widgets.data.owtable.OWTable" project_name="Orange3" version="" title="Normalizada" position="(670, 270)" />
+	</nodes>
+	<links>
+		<link id="0" source_node_id="0" sink_node_id="2" source_channel="Data" sink_channel="Data" enabled="true" source_channel_id="data" sink_channel_id="data" />
+		<link id="1" source_node_id="0" sink_node_id="1" source_channel="Data" sink_channel="Data" enabled="true" source_channel_id="data" sink_channel_id="data" />
+		<link id="2" source_node_id="1" sink_node_id="3" source_channel="Preprocessed Data" sink_channel="Data" enabled="true" source_channel_id="preprocessed_data" sink_channel_id="data" />
+		<link id="3" source_node_id="2" sink_node_id="4" source_channel="Data" sink_channel="Data" enabled="true" source_channel_id="data" sink_channel_id="data" />
+		<link id="4" source_node_id="3" sink_node_id="5" source_channel="Data" sink_channel="Data" enabled="true" source_channel_id="data" sink_channel_id="data" />
+	</links>
+	<annotations>
+		<text id="0" type="text/plain" rect="(60, 20, 330, 90)" font-family="Helvetica" font-size="14">Un modelo lineal elige por el tamaño de sus coeficientes, y ese tamaño depende de las unidades de cada columna.</text>
+		<text id="1" type="text/plain" rect="(750, 75, 230, 110)" font-family="Helvetica" font-size="14">Quedan 3 columnas. Falta LSTAT, una de las más ligadas al precio: sus números son grandes y su coeficiente, pequeño.</text>
+		<text id="2" type="text/plain" rect="(750, 230, 230, 90)" font-family="Helvetica" font-size="14">En la misma escala, LSTAT pasa a ser la más importante de las 7 elegidas.</text>
+	</annotations>
+	<thumbnail />
+	<node_properties>
+		<properties node_id="0" format="pickle">gASVSQEAAAAAAAB9lCiMEmNvbnRyb2xBcmVhVmlzaWJsZZSIjAxyZWNlbnRfcGF0aHOUXZSMHm9y
+YW5nZXdpZGdldC51dGlscy5maWxlZGlhbG9nc5SMClJlY2VudFBhdGiUk5QpgZR9lCiMB2Fic3Bh
+dGiUjACUjAZwcmVmaXiUjA9zYW1wbGUtZGF0YXNldHOUjAdyZWxwYXRolIwLaG91c2luZy50YWKU
+jAV0aXRsZZRoCowFc2hlZXSUaAqMC2ZpbGVfZm9ybWF0lE51YmGMC3JlY2VudF91cmxzlF2UjBNz
+YXZlZFdpZGdldEdlb21ldHJ5lE6MC3NoZWV0X25hbWVzlH2UjAZzb3VyY2WUSwCMA3VybJRoCowN
+ZG9tYWluX2VkaXRvcpR9lIwLX192ZXJzaW9uX1+USwGMEGNvbnRleHRfc2V0dGluZ3OUXZR1Lg==
+</properties>
+		<properties node_id="1" format="literal">{'autocommit': True, 'controlAreaVisible': True, 'savedWidgetGeometry': None, 'storedsettings': {'name': '', 'preprocessors': [('orange.preprocess.scale', {'method': 2})]}, '__version__': 2}</properties>
+		<properties node_id="2" format="literal">{'auto_apply': True, 'classification_estimator': 'logistic', 'controlAreaVisible': True, 'limit_max_features': False, 'max_features': 10, 'regression_estimator': 'linear', 'savedWidgetGeometry': None, 'threshold_mode': 0, 'threshold_value': 0.0, '__version__': 2}</properties>
+		<properties node_id="3" format="literal">{'auto_apply': True, 'classification_estimator': 'logistic', 'controlAreaVisible': True, 'limit_max_features': False, 'max_features': 10, 'regression_estimator': 'linear', 'savedWidgetGeometry': None, 'threshold_mode': 0, 'threshold_value': 0.0, '__version__': 2}</properties>
+		<properties node_id="4" format="literal">{'auto_commit': True, 'color_by_class': True, 'controlAreaVisible': True, 'savedWidgetGeometry': None, 'select_rows': True, 'show_attribute_labels': True, 'show_distributions': False, 'stored_selection': {'rows': [], 'columns': []}, 'stored_sort': [], '__version__': 1}</properties>
+		<properties node_id="5" format="literal">{'auto_commit': True, 'color_by_class': True, 'controlAreaVisible': True, 'savedWidgetGeometry': None, 'select_rows': True, 'show_attribute_labels': True, 'show_distributions': False, 'stored_selection': {'rows': [], 'columns': []}, 'stored_sort': [], '__version__': 1}</properties>
+	</node_properties>
+	<session_state>
+		<window_groups />
+	</session_state>
+</scheme>

@@ -3,6 +3,17 @@
 Cada versión se publica a la vez en GitHub (release `vX.Y.Z`) y en
 [PyPI](https://pypi.org/project/orange-gualbe-fs/).
 
+## 0.2.0 (2026-12-23)
+
+- Nuevo: cuatro workflows de ejemplo en **Help → Example Workflows**, con datos
+  que ya trae Orange y notas que dicen qué mirar:
+  1. las dos mejores medidas de iris, con el **Filtro Univariante**;
+  2. por qué normalizar antes de elegir con un modelo lineal, con la
+     **Selección Embebida**;
+  3. en qué coinciden los tres métodos, con un diagrama de Venn;
+  4. si ha merecido la pena seleccionar, comparando los tres métodos con datos
+     apartados.
+
 ## 0.1.7 (2026-12-15)
 
 - Corregido: la **Selección Embebida** cambiaba de modelo sin avisar al pasar
