@@ -3,6 +3,13 @@
 Cada versión se publica a la vez en GitHub (release `vX.Y.Z`) y en
 [PyPI](https://pypi.org/project/orange-gualbe-fs/).
 
+## 0.2.1 (2026-12-26)
+
+- El paquete con el código fuente (`.tar.gz`) lleva todo lo que necesitan sus
+  pruebas, que ya se pueden pasar sin descargar el repositorio. La de los
+  workflows de ejemplo se salta y lo dice.
+- Los widgets, su ayuda y los ejemplos no cambian: no hay que repetir nada.
+
 ## 0.2.0 (2026-12-23)
 
 - Nuevo: cuatro workflows de ejemplo en **Help → Example Workflows**, con datos

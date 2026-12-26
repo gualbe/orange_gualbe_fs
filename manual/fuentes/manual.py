@@ -17,7 +17,7 @@ R = {}
 for f in glob.glob(os.path.join(TRABAJO, "res_*.json")):
     R.update(json.load(open(f)))
 V = json.load(open(os.path.join(TRABAJO, "valores.json")))
-VERSION = "0.2.0"
+VERSION = "0.2.1"
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 
