@@ -108,6 +108,9 @@ Cada `tests/test_*.py` es un script ejecutable con el Python de Orange que sale 
 código distinto de 0 si algo falla. Prueba la matriz completa de combinaciones de
 cada widget (método × puntuación × tipo de objetivo), no solo las habituales.
 
+`MANIFEST.in` mete en el sdist `comun.py` y `tests/datos/`; si un test usa otro tipo de
+fichero, añádelo ahí.
+
 ## Ficheros comunes con los otros add-ons
 
 Iguales en todos salvo el nombre del paquete: `.github/workflows/publish.yml`,
