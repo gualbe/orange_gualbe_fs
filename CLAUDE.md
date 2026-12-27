@@ -58,18 +58,24 @@ Reglas de los ajustes (desde la 0.1.7):
   Workflows. No se editan a mano: se describen en `assets/generar_ejemplos.py` y se
   regeneran con ese script y el Python de **Orange.app 3.40** (guardados con la 3.41 no
   valdrían para la 3.40).
-- `manual/`: el Word y el PDF; en `manual/fuentes/`, con qué se hacen (ver «Manual»).
+- `manual/`: el PDF y, solo en este equipo, el Word (`*.docx` está en `.gitignore`); en
+  `manual/fuentes/`, con qué se hacen (ver «Manual»).
 - `docs/`: el manual web, **generado**; GitHub Pages lo sirve desde `main` en
   https://gualbe.github.io/orange_gualbe_fs/ y lo actualiza con cada push. No es `doc/`.
 - `doc/`: fuentes Sphinx de la ayuda (`index.rst` + `widgets/*.rst`). El HTML se
   genera en `orangecontrib/orange_gualbe_fs/_help/html` (ignorado en git).
-- `assets/`: imágenes del README (banner, `familias`, `flujo`, esquemas por widget
-  y `captura_*.png`), regenerables con `python assets/generar_imagenes.py
-  [--capturas]`. Paleta: filtro azul, wrapper violeta, embebida verde; nodos
-  propios en `#FFA85C` con anillo discontinuo.
+- `README.md` (inglés y español, con las secciones comunes; norma en
+  `../orange-hub/conocimiento/presentacion.md`) y `DESARROLLO.md` (cómo se construye, se
+  prueba y se publica).
+- `orangecontrib/orange_gualbe_fs/_manuales.py`: el manual en **Help → Add-on User Manuals**.
+- `assets/`: `banner.svg`, la cabecera del README, que dibuja `cabecera.py` con la
+  `description` de `pyproject.toml`; y los esquemas y capturas del README y del manual,
+  regenerables con `python assets/generar_imagenes.py [--capturas]`. Paleta: filtro azul,
+  wrapper violeta, embebida verde; nodos propios en `#FFA85C` con anillo discontinuo.
 - `tests/`: un `test_*.py` por widget (`test_filtro_univariante.py`,
   `test_seleccion_wrapper.py`, `test_seleccion_embebida.py`),
-  `test_flujos_antiguos.py`, que abre el flujo de la 0.1.6 de `tests/datos/`, y
+  `test_flujos_antiguos.py`, que abre el flujo de la 0.1.6 de `tests/datos/`,
+  `test_manuales.py`, que comprueba el menú Help con la ventana real de Orange, y
   `test_ejemplos.py`, que abre los cuatro ejemplos. `comprobar_wheel_ejemplos.py` no lo
   lanza `probar.sh`: comprueba los ejemplos con el wheel instalado aparte.
   Los de los widgets comparan cada combinación con scikit-learn llamado directamente y cubren
@@ -78,9 +84,9 @@ Reglas de los ajustes (desde la 0.1.7):
   repo: se importa antes que nada de Orange. Cada fichero tarda menos de 1 minuto
   en cada app.
 
-## Manual (Word, PDF y web)
+## Manual (PDF y web; el Word, solo en local)
 
-Los tres salen del mismo texto, `contenido(m)` en `manual/fuentes/manual.py`; la web añade
+El Word, el PDF y la web salen del mismo texto, `contenido(m)` en `manual/fuentes/manual.py`; la web añade
 la ayuda de cada widget y los ejemplos. Los atributos y las puntuaciones salen de ejecutar
 los ejercicios en Orange, no están escritos a mano.
 
@@ -90,10 +96,11 @@ python3 manual/fuentes/web/comprobar.py    # docs/ frente al Word, enlaces, busc
 ```
 
 - Rehazlo si cambian los widgets, su ayuda, los ejemplos o la versión (`VERSION` en
-  `manual.py`). Al rehacer el Word hay que rehacer `docs/`, que lleva una copia.
-- No edites `docs/` ni el Word a mano.
-- `manual/fuentes/web/` es el generador **común a los seis add-ons**: se cambia solo aquí,
-  sin nombrar ninguno, y las seis copias deben ser idénticas: tras cambiarlo, rehaz `docs/`,
+  `manual.py`). Al rehacer el PDF hay que rehacer `docs/`, que lleva una copia.
+- No edites `docs/` ni el Word a mano. El Word no se publica: ni en git, ni en `docs/`, ni
+  enlazado. Hace falta para el PDF y para comparar la web.
+- `manual/fuentes/web/` es el generador **común a todos los add-ons**: se cambia solo aquí,
+  sin nombrar ninguno, y todas las copias deben ser idénticas: tras cambiarlo, rehaz `docs/`,
   pasa `comprobar.py` y avisa a las otras sesiones para que lo copien. Su interfaz está en
   su `LEEME.md`. Lo propio de fs va en `manual/fuentes/manual_web.py`.
 
@@ -114,7 +121,8 @@ fichero, añádelo ahí.
 ## Ficheros comunes con los otros add-ons
 
 Iguales en todos salvo el nombre del paquete: `.github/workflows/publish.yml`,
-`.gitignore`, `LICENSE`, `assets/ejemplos_lienzo.py`,
+`.gitignore`, `LICENSE`, `assets/ejemplos_lienzo.py`, `assets/cabecera.py`,
+`orangecontrib/orange_gualbe_fs/_manuales.py`, `tests/test_manuales.py`,
 `tests/comprobar_wheel_ejemplos.py`, `manual/fuentes/web/` (idéntico, sin excepción),
 `doc/conf.py` (salvo idioma y estáticos), la estructura de `pyproject.toml` y la
 cabecera de `widgets/__init__.py` (`WIDGET_HELP_PATH`). Si un cambio toca uno de
