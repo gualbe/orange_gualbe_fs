@@ -4,7 +4,7 @@
 
 """Versión web del manual: lleva a web/ el mismo contenido que manual.py pone en Word.
 
-Uso: manual_web.py [carpeta de la web [carpeta con el Word y el PDF]]
+Uso: manual_web.py [carpeta de la web [carpeta con el PDF]]
 Por defecto, docs/ y manual/ del repo. Lo llama generar.sh, después de manual.py; para tocar
 solo la web basta con esto, porque aprovecha las capturas que ya estén en $MANUAL_TRABAJO.
 Los textos salen de manual.py, de la ayuda (doc/widgets/*.rst) y de los workflows de ejemplo;
@@ -39,8 +39,7 @@ CONFIG = dict(
                 "y un flujo que carga iris, elige dos medidas y las muestra en una tabla y un gráfico"),
         datos=[f"Versión {VERSION}", "Diciembre de 2026", "Gualberto Asencio Cortés"],
         empezar="capítulo 1"),
-    descargas=[("Descargar PDF", os.path.join(MANUAL, "Manual_orange_gualbe_fs.pdf")),
-               ("Descargar Word", os.path.join(MANUAL, "Manual_orange_gualbe_fs.docx"))],
+    descargas=[("Descargar PDF", os.path.join(MANUAL, "Manual_orange_gualbe_fs.pdf"))],
     enlaces=[("Código en GitHub", "https://github.com/gualbe/orange_gualbe_fs"),
              ("Paquete en PyPI", "https://pypi.org/project/orange-gualbe-fs/")],
     url_publica="https://gualbe.github.io/orange_gualbe_fs/")

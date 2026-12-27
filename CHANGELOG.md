@@ -3,6 +3,17 @@
 Cada versión se publica a la vez en GitHub (release `vX.Y.Z`) y en
 [PyPI](https://pypi.org/project/orange-gualbe-fs/).
 
+## 0.3.0 (2026-12-27)
+
+- Nuevo: el manual de usuario se abre desde Orange, en **Help → Add-on User
+  Manuals → Selección de Atributos**. En ese submenú aparecen los manuales de
+  todos los add-ons `orange_gualbe` instalados que ya incluyan esta novedad.
+- La página del add-on en GitHub y en PyPI está ahora en inglés y en español. El
+  detalle de cada widget está en su ayuda (F1) y en el manual.
+- Ayuda de la **Selección Wrapper**: dice qué métricas se pueden elegir.
+- El manual se publica en PDF y en la web; ya no en Word.
+- Los tres widgets no cambian: no hay que repetir nada.
+
 ## 0.2.1 (2026-12-26)
 
 - El paquete con el código fuente (`.tar.gz`) lleva todo lo que necesitan sus

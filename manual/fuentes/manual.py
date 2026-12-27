@@ -17,7 +17,7 @@ R = {}
 for f in glob.glob(os.path.join(TRABAJO, "res_*.json")):
     R.update(json.load(open(f)))
 V = json.load(open(os.path.join(TRABAJO, "valores.json")))
-VERSION = "0.2.1"
+VERSION = "0.3.0"
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 
@@ -77,8 +77,10 @@ def en_word(paginas):
     m.cabecera_y_pie(f"Manual de orange_gualbe_fs · versión {VERSION}")
 
     # ------------------------------------------------------------ portada
-    q = d.add_paragraph(); q.paragraph_format.space_before = Pt(95); q.paragraph_format.space_after = Pt(30)
-    m._imagen(q, "s_banner", 16.5, "orange_gualbe_fs: selección de atributos para Orange Data Mining. Filtro Univariante, Selección Wrapper y Selección Embebida", False)
+    q = d.add_paragraph(); q.paragraph_format.space_before = Pt(80); q.paragraph_format.space_after = Pt(10)
+    m._imagen(q, "icono", 3.6, "Icono de la categoría Selección de Atributos", False)
+    q = m.p("Selección de Atributos en Orange", tam=16, color=TEXTO, negrita=True, despues=2); q.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    q = m.p("`orange_gualbe_fs`", tam=12, color=GRIS, despues=30); q.alignment = WD_ALIGN_PARAGRAPH.CENTER
     q = m.p("Manual de usuario", tam=34, color=OSCURO, negrita=True, despues=6); q.alignment = WD_ALIGN_PARAGRAPH.CENTER
     q = m.p("Guía práctica con siete ejercicios paso a paso", tam=16, color=GRIS, despues=150); q.alignment = WD_ALIGN_PARAGRAPH.CENTER
     q = m.p(f"Versión {VERSION} del add-on · Diciembre de 2026", tam=11, color=TEXTO, despues=4); q.alignment = WD_ALIGN_PARAGRAPH.CENTER
@@ -131,7 +133,7 @@ def contenido(m):
               "**Lienzo**: la zona blanca donde montas el flujo.",
               "**Enlaces**: arrastra desde el arco derecho de un widget hasta el arco izquierdo del siguiente. Por ahí viajan los datos.",
               "**Doble clic** en un widget: abre su ventana. Doble clic en un enlace: elige qué salida va a qué entrada."])
-    m.caja("truco", "Selecciona cualquiera de los tres widgets y pulsa **F1**, o el icono **?** de su barra inferior, para abrir su ayuda en castellano.")
+    m.caja("truco", "Selecciona cualquiera de los tres widgets y pulsa **F1**, o el icono **?** de su barra inferior, para abrir su ayuda en castellano. Este manual se abre desde el menú **Help → Add-on User Manuals → Selección de Atributos**.")
     m.h(2, "Las partes de cualquier widget del add-on")
     m.lado(lambda c: (m.p("Los tres funcionan igual: entra una tabla (*Data*) y sale la misma tabla con menos columnas (*Data*). El objetivo se conserva siempre.", c),
                       m.puntos(["**Datos de entrada**: te dice si el objetivo es categórico (clasificación) o numérico (regresión). Se detecta solo.",
@@ -458,6 +460,7 @@ def contenido(m):
         ["RMSE", "Error típico de la predicción, en las unidades del objetivo"]], [4.6, 12.4])
     m.h(2, "Más información, licencia y cita")
     m.puntos(["Ayuda dentro de Orange: **F1** con el widget seleccionado.",
+              "Este manual, desde Orange: menú **Help → Add-on User Manuals → Selección de Atributos**. Se abre la versión web, así que hace falta conexión.",
               "Código, novedades y avisos de errores: https://github.com/gualbe/orange_gualbe_fs",
               "Paquete en PyPI: https://pypi.org/project/orange-gualbe-fs/"])
     m.p(f"`orange_gualbe_fs` es software libre con licencia GPL-3.0 o posterior. Copyright © 2026 Gualberto Asencio Cortés. Usa Orange Data Mining (Universidad de Liubliana) y scikit-learn. Las capturas muestran la interfaz de Orange, cuyos iconos pertenecen a sus autores.", junto=True)

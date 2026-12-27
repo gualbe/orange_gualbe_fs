@@ -97,6 +97,8 @@ numérica):
      - RFECV, SFS
      - Con qué métrica se compara cada subconjunto de atributos durante
        la validación cruzada (por defecto, la del propio modelo).
+       Clasificación: exactitud, F1 macro o exactitud balanceada.
+       Regresión: R², error cuadrático medio o error absoluto medio.
 
 4. Resultado
 ------------

@@ -2,7 +2,8 @@
 # Copyright (C) 2026 Gualberto Asencio Cortés
 # Part of orange_gualbe_fs. See the LICENSE and NOTICE files for details.
 
-"""Genera las imágenes del README (assets/*.svg y, con --capturas, assets/*.png).
+"""Genera los esquemas del README y del manual (assets/*.svg) y, con --capturas, las capturas de
+los widgets (assets/*.png). La cabecera del README, banner.svg, la dibuja cabecera.py.
 
 Uso (desde la raíz del repo, con Orange3 y PyQt5 instalados):
 
@@ -147,29 +148,6 @@ def pill_tag(x, y, label, fg, bg):
     wdt = tw(label, 11, 700) + 14
     return (rect(x - wdt / 2, y - 9, wdt, 18, bg, "none", rx=9)
             + text(x, y, label, 11, fg, 700))
-
-
-# ---------------------------------------------------------------- banner
-def banner():
-    w, h = 1000, 240
-    b = []
-    b.append(f'<circle cx="140" cy="120" r="78" fill="#FFCFA0" stroke="{ORANGE_RING}" stroke-width="3"/>')
-    b.append(icon(OUR("category.svg"), 140, 120, 104))
-    b.append(text(260, 92, "orange_gualbe_fs", 46, TEXT, 700, "start"))
-    b.append(text(262, 140, "Selección de atributos para Orange Data Mining", 21, MUTED, 400, "start"))
-    chips = [("owunivariateselection.svg", "Filtro Univariante", FILTRO),
-             ("owwrapperselection.svg", "Selección Wrapper", WRAPPER),
-             ("owembeddedselection.svg", "Selección Embebida", EMBEB)]
-    x = 260
-    for fname, label, (bg, fg) in chips:
-        cw = int(tw(label, 16, 600)) + 64
-        b.append(rect(x, 172, cw, 42, bg, fg, rx=21, sw=1.5))
-        b.append(f'<circle cx="{x + 21}" cy="193" r="16" fill="#FFCFA0"/>')
-        b.append(icon(OUR(fname), x + 21, 193, 24))
-        b.append(text(x + 44, 193, label, 16, fg, 600, "start"))
-        x += cw + 14
-    save("banner.svg", svg(w, h, "".join(b),
-                           "orange_gualbe_fs: selección de atributos para Orange Data Mining"))
 
 
 # ---------------------------------------------------------------- familias
@@ -660,7 +638,6 @@ def capturas():
 
 
 if __name__ == "__main__":
-    banner()
     familias()
     flujo()
     univariante()

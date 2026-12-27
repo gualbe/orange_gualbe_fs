@@ -35,4 +35,9 @@ R=json.load(open(os.path.join(TRABAJO, "res_7.json"))); L=[("Sin selección (13)
 fig,ax=plt.subplots(figsize=(6.6,2.4)); 
 for i,(t,k,co) in enumerate(reversed(L)): v=R[k]["punt"]["R2"]; ax.barh(t,v,color=co,height=.62); ax.text(v+.01,i,coma(v,3),va="center",fontweight="bold")
 ax.set_xlim(0,.85); ax.tick_params(length=0); ax.xaxis.set_visible(False); ax.spines["bottom"].set_visible(False); fig.tight_layout(); fig.savefig(os.path.join(IMG, "g_r2.png"),dpi=220)
+# El icono de la categoría, para la portada
+from AnyQt.QtCore import QRectF, Qt; from AnyQt.QtGui import QColor, QImage, QPainter, QPen; from AnyQt.QtSvg import QSvgRenderer
+im=QImage(640,640,QImage.Format_ARGB32); im.fill(Qt.transparent); q=QPainter(im); q.setRenderHint(QPainter.Antialiasing)
+q.setBrush(QColor("#FFCFA0")); q.setPen(QPen(QColor(NA),12)); q.drawEllipse(QRectF(10,10,620,620))
+QSvgRenderer(os.path.join(os.path.dirname(os.path.abspath(__file__)),"../../orangecontrib/orange_gualbe_fs/widgets/icons/category.svg")).render(q,QRectF(110,110,420,420)); q.end(); im.save(os.path.join(IMG,"icono.png"))
 json.dump(V,open(os.path.join(TRABAJO, "valores.json"),"w"),indent=1,default=float)

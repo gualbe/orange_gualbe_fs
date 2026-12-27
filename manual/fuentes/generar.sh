@@ -3,7 +3,8 @@
 # Copyright (C) 2026 Gualberto Asencio Cortés
 # Part of orange_gualbe_fs. See the LICENSE and NOTICE files for details.
 #
-# Rehace manual/Manual_orange_gualbe_fs.docx y .pdf, y la versión web de docs/ (macOS).
+# Rehace manual/Manual_orange_gualbe_fs.pdf y la versión web de docs/ (macOS). Hace también el
+# Word del que sale el PDF y con el que se compara la web: se queda en este equipo, no se sube.
 # Uso: manual/fuentes/generar.sh [carpeta de salida]   (la web, en su subcarpeta docs/)
 # Necesita Orange.app, Google Chrome y LibreOffice. Lo intermedio va a $MANUAL_TRABAJO.
 set -euo pipefail
@@ -28,7 +29,7 @@ QT_QPA_PLATFORM=cocoa "$ORANGE" ../../assets/generar_ejemplos.py --imagenes "$T/
 
 echo "3/5 Gráficos y esquemas"
 "$ORANGE" graficos.py 2> /dev/null
-for n in banner familias univariante wrapper embebida; do
+for n in familias univariante wrapper embebida; do
     svg="$PWD/../../assets/$n.svg"
     tam=$(python3 -c "import re,sys; s=open(sys.argv[1]).read()[:600]; print(','.join(re.search(k+r'=\"(\d+)', s).group(1) for k in (' width', ' height')))" "$svg")
     rm -f "$T/img/s_$n.png"
