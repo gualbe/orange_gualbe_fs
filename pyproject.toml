@@ -17,7 +17,6 @@ keywords = ["Orange Data Mining", "orange3 add-on", "feature selection", "scikit
 classifiers = [
     "Development Status :: 3 - Alpha",
     "Intended Audience :: Science/Research",
-    "Natural Language :: English",
     "Natural Language :: Spanish",
     "Programming Language :: Python :: 3",
     "Topic :: Scientific/Engineering :: Artificial Intelligence",
